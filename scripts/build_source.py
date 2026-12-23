@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """
-Automated AltStore / Feather Source Builder.
+Automated AltStore v2 / Feather Source Builder.
 
 Aggregates apps from:
   1. GitHub Releases (githubApps)
   2. Third-party AltStore / Feather JSON sources with filtering (upstreamSources)
   3. Custom / self-uploaded IPA entries (customApps)
 
-Outputs:
-  - source.json          (standard AltStore v2 + v1-compatible source JSON)
-  - docs/source.json     (GitHub Pages mirror)
-  - docs/config.json     (GitHub Pages mirror for Web GUI)
-  - docs/catalog.json    (UI metadata & build status for Web GUI)
+Follows Feather (ASRepository.swift) & AltStore v2 best practices:
+  - Strict URL validation & guaranteed non-empty iconURL (prevents Feather decode failures)
+  - Unique (version + buildVersion) IDs per app (prevents SwiftUI ForEach collisions)
+  - Automatic primary AppIcon extraction from IPAs (with Apple CgBI decode & caching) + iTunes fallback
+  - Automatic Info.plist privacy permissions extraction (appPermissions.privacy)
+  - Automatic stripping of AltStore PAL marketplaceID / non-IPA .adp entries
+  - Bidirectional screenshots / screenshotURLs compatibility
+  - Official AltStore category enum normalization & release note sanitization
 """
 
 from __future__ import annotations
@@ -20,8 +23,10 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,7 +41,20 @@ DOCS_DIR = ROOT_DIR / "docs"
 ICONS_DIR = DOCS_DIR / "icons"
 CACHE_PATH = ROOT_DIR / ".cache" / "ipa_meta.json"
 
-USER_AGENT = "FeatherRepoBuilder/1.0 (+https://github.com)"
+USER_AGENT = "KVSourceBuilder/2.0 (+https://github.com)"
+
+VALID_CATEGORIES = {
+    "developer",
+    "entertainment",
+    "games",
+    "lifestyle",
+    "other",
+    "photo-video",
+    "social",
+    "utilities",
+}
+
+RESERVED_ICON_FILES = {"source-icon.png", "default-app.png"}
 
 
 def iso_now() -> str:
@@ -57,6 +75,16 @@ def save_json(path: Path, data: Any) -> None:
         f.write("\n")
 
 
+def is_valid_http_url(url: Any) -> bool:
+    if not isinstance(url, str):
+        return False
+    u = url.strip()
+    if not u or any(ch.isspace() for ch in u):
+        return False
+    parsed = urllib.parse.urlparse(u)
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+
+
 def clean_version(raw: str) -> str:
     """Normalize a tag/version string such as 'v1.6.1' -> '1.6.1'."""
     s = (raw or "").strip()
@@ -64,6 +92,70 @@ def clean_version(raw: str) -> str:
     if m:
         return m.group(1)
     return s.lstrip("vV") or "1.0.0"
+
+
+def sanitize_release_notes(text: str, max_len: int = 1600) -> str:
+    """Clean GitHub markdown noise so release notes read nicely in Feather / AltStore."""
+    t = (text or "").replace("\r\n", "\n").replace("\r", "\n")
+    t = re.sub(r"<!--.*?-->", "", t, flags=re.DOTALL)
+    t = re.sub(r"^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*", "", t, flags=re.MULTILINE)
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    if len(t) <= max_len:
+        return t
+    return t[: max_len - 3].rstrip() + "..."
+
+
+def normalize_tint_color(color: Optional[str]) -> Optional[str]:
+    if not color or not isinstance(color, str):
+        return None
+    c = color.strip().lstrip("#")
+    if re.fullmatch(r"[0-9A-Fa-f]{6}", c) or re.fullmatch(r"[0-9A-Fa-f]{8}", c):
+        return c.upper()
+    return None
+
+
+def normalize_category(category: Optional[str]) -> str:
+    if isinstance(category, str):
+        c = category.strip().lower()
+        if c in VALID_CATEGORIES:
+            return c
+    return "other"
+
+
+def extract_screenshot_urls(screenshots: Any, screenshot_urls: Any) -> list[str]:
+    """Flatten AltStore v2 `screenshots` and legacy `screenshotURLs` into valid HTTP(S) URLs for Feather."""
+    urls: list[str] = []
+    seen: set[str] = set()
+
+    def push(candidate: Any) -> None:
+        if isinstance(candidate, str) and is_valid_http_url(candidate):
+            u = candidate.strip()
+            if u not in seen:
+                seen.add(u)
+                urls.append(u)
+        elif isinstance(candidate, dict):
+            u = candidate.get("imageURL") or candidate.get("url")
+            if isinstance(u, str) and is_valid_http_url(u):
+                u = u.strip()
+                if u not in seen:
+                    seen.add(u)
+                    urls.append(u)
+
+    if isinstance(screenshot_urls, list):
+        for item in screenshot_urls:
+            push(item)
+
+    if isinstance(screenshots, list):
+        for item in screenshots:
+            push(item)
+    elif isinstance(screenshots, dict):
+        for device_key in ("iphone", "ipad"):
+            arr = screenshots.get(device_key)
+            if isinstance(arr, list):
+                for item in arr:
+                    push(item)
+
+    return urls
 
 
 def http_get_json(url: str, headers: Optional[dict[str, str]] = None, timeout: int = 25) -> Any:
@@ -99,8 +191,6 @@ def github_get_json(endpoint: str) -> Any:
         return http_get_json(url, headers=headers)
     except urllib.error.HTTPError as exc:
         if exc.code == 403 and shutil.which("gh") and "Authorization" not in headers:
-            import subprocess
-
             proc = subprocess.run(
                 ["gh", "api", endpoint.lstrip("/")],
                 capture_output=True,
@@ -122,7 +212,12 @@ def inspect_cached_ipa(
     if not enabled or not url:
         return None
     cached = cache.get(url)
-    if cached and (known_size is None or cached.get("size") == known_size):
+    if (
+        cached
+        and "privacy" in cached
+        and "icon_names" in cached
+        and (known_size is None or cached.get("size") == known_size)
+    ):
         return IpaMetadata(
             bundle_identifier=cached.get("bundle_identifier"),
             name=cached.get("name"),
@@ -131,6 +226,7 @@ def inspect_cached_ipa(
             min_os_version=cached.get("min_os_version"),
             size=cached.get("size"),
             icon_names=cached.get("icon_names"),
+            privacy=cached.get("privacy"),
         )
     try:
         meta = inspect_remote_ipa(url, known_size=known_size, timeout=20)
@@ -142,6 +238,7 @@ def inspect_cached_ipa(
             "min_os_version": meta.min_os_version,
             "size": meta.size or known_size,
             "icon_names": meta.icon_names,
+            "privacy": meta.privacy or {},
         }
         return meta
     except Exception as exc:
@@ -154,11 +251,13 @@ def lookup_itunes_icon(bundle_id: str) -> Optional[str]:
     if not bundle_id or "." not in bundle_id:
         return None
     try:
-        url = f"https://itunes.apple.com/lookup?bundleId={urllib.request.quote(bundle_id)}"
+        url = f"https://itunes.apple.com/lookup?bundleId={urllib.parse.quote(bundle_id)}"
         data = http_get_json(url, timeout=15)
         results = data.get("results") or []
         if results and isinstance(results[0], dict):
-            return results[0].get("artworkUrl512") or results[0].get("artworkUrl100")
+            icon = results[0].get("artworkUrl512") or results[0].get("artworkUrl100")
+            if is_valid_http_url(icon):
+                return icon
     except Exception:
         return None
     return None
@@ -167,12 +266,18 @@ def lookup_itunes_icon(bundle_id: str) -> Optional[str]:
 def get_site_base_url(config: dict[str, Any]) -> str:
     src = config.get("source") or {}
     website = (src.get("website") or "").strip().rstrip("/")
-    if website.startswith(("http://", "https://")):
+    if is_valid_http_url(website):
         return website
     src_url = (src.get("sourceURL") or "").strip()
-    if src_url.startswith(("http://", "https://")) and "/" in src_url[8:]:
+    if is_valid_http_url(src_url) and "/" in src_url[8:]:
         return src_url.rsplit("/", 1)[0]
     return ""
+
+
+def get_default_icon_url(site_base_url: str, filename: str = "default-app.png") -> str:
+    if site_base_url:
+        return f"{site_base_url}/icons/{filename}"
+    return f"https://raw.githubusercontent.com/Kivisolipse/kvsource/main/docs/icons/{filename}"
 
 
 def resolve_app_icon(
@@ -182,22 +287,28 @@ def resolve_app_icon(
     latest_ipa_size: Optional[int],
     icon_names: Optional[list[str]],
     site_base_url: str,
+    cache: dict[str, Any],
     fallback_url: str = "",
 ) -> str:
     """
-    Resolve an authentic app icon URL:
-      1. Explicit user-configured iconURL in config.json
-      2. Primary AppIcon extracted directly from the .ipa (decoded from Apple CgBI -> docs/icons/<bundleId>.png)
-      3. Official App Store artwork via Apple iTunes Lookup API (great for tweaked App Store IPAs like YouTube)
-      4. Fallback URL (if any)
+    Resolve an authentic, guaranteed-valid HTTP(S) app icon URL:
+      1. Explicit user-configured iconURL in config.json (if valid URL)
+      2. Cached extracted primary AppIcon from docs/icons/<bundleId>.png (if IPA URL unchanged)
+      3. Newly extracted primary AppIcon directly from the .ipa (decoded from Apple CgBI)
+      4. Official App Store artwork via Apple iTunes Lookup API
+      5. Fallback URL or guaranteed default-app.png (Feather crashes if iconURL is empty!)
     """
-    if explicit_icon_url and explicit_icon_url.strip():
+    if is_valid_http_url(explicit_icon_url):
         return explicit_icon_url.strip()
 
     safe_bid = re.sub(r"[^A-Za-z0-9._-]+", "_", bundle_id or "app")
     local_icon = ICONS_DIR / f"{safe_bid}.png"
+    icon_cache: dict[str, str] = cache.setdefault("_icons", {})
 
-    if latest_ipa_url and site_base_url:
+    if site_base_url and latest_ipa_url:
+        # Fast path: skip remote ZIP fetch if we already extracted the icon for this exact IPA URL
+        if local_icon.exists() and icon_cache.get(safe_bid) == latest_ipa_url:
+            return f"{site_base_url}/icons/{safe_bid}.png"
         try:
             png_bytes = extract_remote_ipa_icon(
                 latest_ipa_url, known_size=latest_ipa_size, icon_names=icon_names, timeout=20
@@ -205,6 +316,7 @@ def resolve_app_icon(
             if png_bytes:
                 ICONS_DIR.mkdir(parents=True, exist_ok=True)
                 local_icon.write_bytes(png_bytes)
+                icon_cache[safe_bid] = latest_ipa_url
                 print(f"  [icon] Extracted real IPA icon -> docs/icons/{safe_bid}.png")
                 return f"{site_base_url}/icons/{safe_bid}.png"
         except Exception as exc:
@@ -220,79 +332,134 @@ def resolve_app_icon(
     if local_icon.exists() and site_base_url:
         return f"{site_base_url}/icons/{safe_bid}.png"
 
-    return fallback_url
+    if is_valid_http_url(fallback_url):
+        return fallback_url.strip()
+
+    return get_default_icon_url(site_base_url, "default-app.png")
 
 
-def truncate_text(text: str, max_len: int = 1800) -> str:
-    t = (text or "").strip()
-    if len(t) <= max_len:
-        return t
-    return t[: max_len - 3].rstrip() + "..."
-
-
-def normalize_tint_color(color: Optional[str]) -> Optional[str]:
-    if not color:
-        return None
-    c = color.strip().lstrip("#")
-    if re.fullmatch(r"[0-9A-Fa-f]{6}", c):
-        return c.upper()
-    return None
-
-
-def finalize_app_entry(app: dict[str, Any]) -> dict[str, Any]:
+def finalize_app_entry(app: dict[str, Any], site_base_url: str = "") -> dict[str, Any]:
     """
-    Ensure every app entry conforms cleanly to AltStore v2 AND includes
-    v1 top-level fields for broad Feather / ESign / SideStore compatibility.
+    Normalize an app entry to conform strictly to Feather (ASRepository.swift)
+    AND AltStore v2 specifications:
+      - Valid HTTP(S) downloadURL and iconURL (never empty!)
+      - Globally unique Version.id (`version + (buildVersion or "")`) within versions[]
+      - No AltStore PAL `marketplaceID`
+      - Flattened `screenshotURLs` for Feather + preserved `screenshots` for AltStore
+      - Valid AltStore `category` enum and 6/8-digit Hex `tintColor`
     """
     versions = app.get("versions") or []
-    # Deduplicate versions by (downloadURL) while keeping newest order
     seen_urls: set[str] = set()
+    seen_version_ids: set[str] = set()
     clean_versions: list[dict[str, Any]] = []
+
     for v in versions:
-        dl = v.get("downloadURL")
-        if not dl or dl in seen_urls:
+        if not isinstance(v, dict):
             continue
+        dl = (v.get("downloadURL") or "").strip()
+        if not is_valid_http_url(dl) or dl in seen_urls:
+            continue
+        # Reject AltStore PAL manifest.json / .adp entries that Feather cannot install
+        if dl.lower().endswith(("manifest.json", ".adp")):
+            continue
+
+        ver_str = str(v.get("version") or "1.0.0").strip() or "1.0.0"
+        build_ver = str(v["buildVersion"]).strip() if v.get("buildVersion") else ""
+        tag_hint = str(v.get("_tag") or "").strip()
+
+        # Feather uses `Version.id = version + (build ?? "")` inside SwiftUI ForEach.
+        # Keep the newest version (index 0) untouched for exact iOS version comparison;
+        # if an older version collides on (version + buildVersion), disambiguate via tag or skip duplicate.
+        vid = ver_str + build_ver
+        if vid in seen_version_ids:
+            if tag_hint:
+                candidate_build = f"{build_ver}-{tag_hint}" if build_ver else tag_hint
+                candidate_id = ver_str + candidate_build
+                if candidate_id in seen_version_ids:
+                    continue
+                build_ver = candidate_build
+                vid = candidate_id
+            else:
+                continue
+
         seen_urls.add(dl)
+        seen_version_ids.add(vid)
+
         entry: dict[str, Any] = {
-            "version": str(v.get("version") or "1.0.0"),
-            "date": str(v.get("date") or iso_now()),
-            "localizedDescription": str(v.get("localizedDescription") or ""),
-            "downloadURL": str(dl),
-            "size": int(v.get("size") or 0),
+            "version": ver_str,
+            "date": str(v.get("date") or iso_now()).strip(),
+            "localizedDescription": str(v.get("localizedDescription") or "").strip(),
+            "downloadURL": dl,
+            "size": max(0, int(v.get("size") or 0)),
         }
-        if v.get("buildVersion"):
-            entry["buildVersion"] = str(v["buildVersion"])
+        if build_ver:
+            entry["buildVersion"] = build_ver
+        if v.get("marketingVersion"):
+            entry["marketingVersion"] = str(v["marketingVersion"]).strip()
         if v.get("minOSVersion"):
-            entry["minOSVersion"] = str(v["minOSVersion"])
+            entry["minOSVersion"] = str(v["minOSVersion"]).strip()
         if v.get("maxOSVersion"):
-            entry["maxOSVersion"] = str(v["maxOSVersion"])
+            entry["maxOSVersion"] = str(v["maxOSVersion"]).strip()
         if v.get("sha256"):
-            entry["sha256"] = str(v["sha256"])
+            entry["sha256"] = str(v["sha256"]).strip()
         clean_versions.append(entry)
 
+    icon_url = (app.get("iconURL") or "").strip()
+    if not is_valid_http_url(icon_url):
+        icon_url = get_default_icon_url(site_base_url, "default-app.png")
+
     out: dict[str, Any] = {
-        "name": str(app.get("name") or "Unnamed App"),
-        "bundleIdentifier": str(app.get("bundleIdentifier") or "com.unknown.app"),
-        "developerName": str(app.get("developerName") or "Unknown"),
-        "subtitle": str(app.get("subtitle") or ""),
-        "localizedDescription": str(app.get("localizedDescription") or ""),
-        "iconURL": str(app.get("iconURL") or ""),
+        "name": str(app.get("name") or "Unnamed App").strip() or "Unnamed App",
+        "bundleIdentifier": str(app.get("bundleIdentifier") or "com.unknown.app").strip(),
+        "developerName": str(app.get("developerName") or "Unknown").strip() or "Unknown",
+        "subtitle": str(app.get("subtitle") or "").strip(),
+        "localizedDescription": str(app.get("localizedDescription") or "").strip(),
+        "iconURL": icon_url,
+        "category": normalize_category(app.get("category")),
         "versions": clean_versions,
     }
 
     tint = normalize_tint_color(app.get("tintColor"))
     if tint:
         out["tintColor"] = tint
-    if app.get("category"):
-        out["category"] = str(app["category"])
-    if app.get("screenshotURLs"):
-        out["screenshotURLs"] = list(app["screenshotURLs"])
-    if app.get("screenshots"):
-        out["screenshots"] = app["screenshots"]
-    if app.get("appPermissions"):
-        out["appPermissions"] = app["appPermissions"]
 
-    # Populate top-level legacy fields from latest version
+    if app.get("beta") is True:
+        out["beta"] = True
+
+    # Flatten screenshots into valid screenshotURLs for Feather, and keep screenshots for AltStore v2
+    flat_shots = extract_screenshot_urls(app.get("screenshots"), app.get("screenshotURLs"))
+    if flat_shots:
+        out["screenshotURLs"] = flat_shots
+        out["screenshots"] = flat_shots
+
+    # Preserve or include valid appPermissions (dict format supported by both AltStore v2 & Feather)
+    perms = app.get("appPermissions")
+    if isinstance(perms, dict):
+        clean_perms: dict[str, Any] = {}
+        ent = perms.get("entitlements")
+        if isinstance(ent, list):
+            clean_perms["entitlements"] = [str(e) for e in ent if isinstance(e, str) and e.strip()]
+        else:
+            clean_perms["entitlements"] = []
+        priv = perms.get("privacy")
+        if isinstance(priv, dict):
+            clean_priv = {
+                str(k): str(v) for k, v in priv.items() if isinstance(k, str) and isinstance(v, str) and v.strip()
+            }
+            clean_perms["privacy"] = clean_priv
+        elif isinstance(priv, list):
+            clean_priv = {}
+            for p in priv:
+                if isinstance(p, dict) and p.get("name") and p.get("usageDescription"):
+                    clean_priv[str(p["name"])] = str(p["usageDescription"])
+            clean_perms["privacy"] = clean_priv
+        else:
+            clean_perms["privacy"] = {}
+        out["appPermissions"] = clean_perms
+    else:
+        out["appPermissions"] = {"entitlements": [], "privacy": {}}
+
+    # Top-level legacy fields for Feather / ESign / SideStore compatibility
     if clean_versions:
         latest = clean_versions[0]
         out["version"] = latest["version"]
@@ -306,7 +473,7 @@ def finalize_app_entry(app: dict[str, Any]) -> dict[str, Any]:
 
 def build_github_app(
     item: dict[str, Any],
-    cache: dict[str, dict[str, Any]],
+    cache: dict[str, Any],
     warnings: list[str],
     site_base_url: str = "",
 ) -> Optional[dict[str, Any]]:
@@ -339,6 +506,8 @@ def build_github_app(
     detected_bundle_id: Optional[str] = None
     detected_name: Optional[str] = None
     latest_icon_names: Optional[list[str]] = None
+    latest_privacy: dict[str, str] = {}
+    latest_is_beta = False
 
     for rel in releases:
         if rel.get("draft"):
@@ -358,7 +527,7 @@ def build_github_app(
         dl_url = matched_asset["browser_download_url"]
         size = int(matched_asset.get("size") or 0)
         pub_date = rel.get("published_at") or rel.get("created_at") or iso_now()
-        tag_name = rel.get("tag_name") or ""
+        tag_name = (rel.get("tag_name") or "").strip()
         tag_ver = clean_version(tag_name)
 
         meta = inspect_cached_ipa(dl_url, size, cache, enabled=inspect_ipa)
@@ -369,20 +538,27 @@ def build_github_app(
                 detected_name = meta.name
             if latest_icon_names is None and meta.icon_names:
                 latest_icon_names = meta.icon_names
+            if not latest_privacy and meta.privacy:
+                latest_privacy = meta.privacy
+
+        if not versions and rel.get("prerelease"):
+            latest_is_beta = True
 
         if version_source == "tag":
             ver_str = tag_ver
             build_ver = (meta.build_version if meta else None) or tag_ver
         elif version_source == "ipa":
-            ver_str = (meta.version if meta and meta.version else tag_ver)
+            ver_str = meta.version if meta and meta.version else tag_ver
             build_ver = meta.build_version if meta else None
         else:
-            ver_str = (meta.version if meta and meta.version else tag_ver)
+            ver_str = meta.version if meta and meta.version else tag_ver
             build_ver = meta.build_version if meta else None
 
-        body = truncate_text(rel.get("body") or f"Release {tag_name}")
+        body = sanitize_release_notes(rel.get("body") or f"Release {tag_name}")
+        marketing_ver: Optional[str] = None
         if tag_name and tag_ver != ver_str:
-            body = f"[{tag_name}] {body}"
+            marketing_ver = f"{ver_str} ({tag_name})"
+            body = f"[{tag_name}]\n{body}"
 
         v_entry: dict[str, Any] = {
             "version": ver_str,
@@ -390,9 +566,12 @@ def build_github_app(
             "localizedDescription": body,
             "downloadURL": dl_url,
             "size": size,
+            "_tag": tag_name,
         }
         if build_ver:
             v_entry["buildVersion"] = build_ver
+        if marketing_ver:
+            v_entry["marketingVersion"] = marketing_ver
         if item.get("minOSVersion"):
             v_entry["minOSVersion"] = str(item["minOSVersion"])
         elif meta and meta.min_os_version:
@@ -412,7 +591,7 @@ def build_github_app(
 
     owner_name = (repo_info.get("owner") or {}).get("login") or repo.split("/")[0]
     owner_avatar = (repo_info.get("owner") or {}).get("avatar_url") or ""
-    repo_desc = repo_info.get("description") or f"GitHub release from {repo}"
+    repo_desc = (repo_info.get("description") or f"GitHub release from {repo}").strip()
     bundle_id = item.get("bundleIdentifier") or detected_bundle_id or f"com.github.{repo.replace('/', '.').lower()}"
     icon_url = resolve_app_icon(
         explicit_icon_url=item.get("iconURL") or "",
@@ -421,6 +600,7 @@ def build_github_app(
         latest_ipa_size=versions[0]["size"],
         icon_names=latest_icon_names,
         site_base_url=site_base_url,
+        cache=cache,
         fallback_url=owner_avatar,
     )
 
@@ -428,20 +608,24 @@ def build_github_app(
         "name": item.get("name") or detected_name or repo_info.get("name") or repo.split("/")[1],
         "bundleIdentifier": bundle_id,
         "developerName": item.get("developerName") or owner_name,
-        "subtitle": item.get("subtitle") or truncate_text(repo_desc, 80),
+        "subtitle": item.get("subtitle") or sanitize_release_notes(repo_desc, 80),
         "localizedDescription": item.get("localizedDescription") or repo_desc,
         "iconURL": icon_url,
         "tintColor": item.get("tintColor"),
         "category": item.get("category") or "other",
+        "beta": latest_is_beta,
         "screenshotURLs": item.get("screenshotURLs") or [],
+        "screenshots": item.get("screenshots") or [],
+        "appPermissions": {"entitlements": [], "privacy": latest_privacy},
         "versions": versions,
     }
-    return finalize_app_entry(app)
+    return finalize_app_entry(app, site_base_url=site_base_url)
 
 
 def build_upstream_source(
     src_cfg: dict[str, Any],
     warnings: list[str],
+    site_base_url: str = "",
 ) -> list[dict[str, Any]]:
     url = (src_cfg.get("url") or "").strip()
     if not url:
@@ -480,7 +664,9 @@ def build_upstream_source(
             continue
 
         app_copy = dict(raw)
-        # Convert AltStore v1 app without versions[] into versions[]
+        # Strip AltStore PAL marketplaceID (causes Feather Error 112789!)
+        app_copy.pop("marketplaceID", None)
+
         if not app_copy.get("versions") and app_copy.get("downloadURL"):
             app_copy["versions"] = [
                 {
@@ -494,11 +680,14 @@ def build_upstream_source(
         if isinstance(app_copy.get("versions"), list):
             app_copy["versions"] = app_copy["versions"][:max_versions]
 
-        # Apply optional user overrides for this bundle ID
         if bid in overrides and isinstance(overrides[bid], dict):
             app_copy.update({k: v for k, v in overrides[bid].items() if v is not None})
 
-        matched.append(finalize_app_entry(app_copy))
+        finalized = finalize_app_entry(app_copy, site_base_url=site_base_url)
+        if not finalized.get("versions"):
+            warnings.append(f"Skipped upstream app '{name or bid}' from {url} (no valid .ipa downloadURL)")
+            continue
+        matched.append(finalized)
 
     if include_ids and not matched:
         warnings.append(f"No apps matched includeBundleIds {sorted(include_ids)} in {url}")
@@ -507,7 +696,7 @@ def build_upstream_source(
 
 def build_custom_app(
     item: dict[str, Any],
-    cache: dict[str, dict[str, Any]],
+    cache: dict[str, Any],
     warnings: list[str],
     site_base_url: str = "",
 ) -> Optional[dict[str, Any]]:
@@ -535,12 +724,13 @@ def build_custom_app(
     detected_bundle_id: Optional[str] = None
     detected_name: Optional[str] = None
     latest_icon_names: Optional[list[str]] = None
+    latest_privacy: dict[str, str] = {}
     built_versions: list[dict[str, Any]] = []
 
     print(f"[Custom] Processing {item.get('name') or item.get('bundleIdentifier') or 'custom app'} ...")
     for v in raw_versions:
         dl_url = (v.get("downloadURL") or "").strip()
-        if not dl_url:
+        if not is_valid_http_url(dl_url):
             continue
         known_size = int(v["size"]) if v.get("size") else None
         needs_inspect = inspect_ipa and (
@@ -557,6 +747,8 @@ def build_custom_app(
                 detected_name = meta.name
             if latest_icon_names is None and meta.icon_names:
                 latest_icon_names = meta.icon_names
+            if not latest_privacy and meta.privacy:
+                latest_privacy = meta.privacy
 
         v_entry: dict[str, Any] = {
             "version": str(v.get("version") or (meta.version if meta and meta.version else "1.0.0")),
@@ -582,6 +774,7 @@ def build_custom_app(
         latest_ipa_size=built_versions[0]["size"],
         icon_names=latest_icon_names,
         site_base_url=site_base_url,
+        cache=cache,
         fallback_url="",
     )
 
@@ -595,9 +788,11 @@ def build_custom_app(
         "tintColor": item.get("tintColor"),
         "category": item.get("category") or "other",
         "screenshotURLs": item.get("screenshotURLs") or [],
+        "screenshots": item.get("screenshots") or [],
+        "appPermissions": {"entitlements": [], "privacy": latest_privacy},
         "versions": built_versions,
     }
-    return finalize_app_entry(app)
+    return finalize_app_entry(app, site_base_url=site_base_url)
 
 
 def main() -> int:
@@ -614,20 +809,21 @@ def main() -> int:
         if isinstance(a, dict) and a.get("bundleIdentifier")
     }
 
-    cache: dict[str, dict[str, Any]] = load_json(CACHE_PATH, default={}) or {}
+    cache: dict[str, Any] = load_json(CACHE_PATH, default={}) or {}
     warnings: list[str] = []
     apps: list[dict[str, Any]] = []
     catalog_meta: dict[str, dict[str, Any]] = {}
     seen_bundle_ids: set[str] = set()
 
     def add_app(app: dict[str, Any], origin_meta: dict[str, Any]) -> None:
+        if not app.get("versions"):
+            return
         bid = app["bundleIdentifier"]
         if bid in seen_bundle_ids:
             for existing in apps:
                 if existing["bundleIdentifier"] == bid:
-                    merged_v = existing["versions"] + app["versions"]
-                    existing["versions"] = merged_v
-                    updated = finalize_app_entry(existing)
+                    existing["versions"] = existing["versions"] + app["versions"]
+                    updated = finalize_app_entry(existing, site_base_url=site_base_url)
                     existing.clear()
                     existing.update(updated)
                     return
@@ -655,7 +851,7 @@ def main() -> int:
             if fb_id and fb_id in prev_apps_by_id:
                 print(f"  [fallback] Keeping previous cached entry for {fb_id}")
                 add_app(
-                    prev_apps_by_id[fb_id],
+                    finalize_app_entry(prev_apps_by_id[fb_id], site_base_url=site_base_url),
                     {
                         "origin": "github",
                         "repo": item.get("repo"),
@@ -668,7 +864,7 @@ def main() -> int:
     for src_cfg in config.get("upstreamSources") or []:
         if src_cfg.get("enabled", True) is False:
             continue
-        matched = build_upstream_source(src_cfg, warnings)
+        matched = build_upstream_source(src_cfg, warnings, site_base_url=site_base_url)
         if matched:
             for app in matched:
                 add_app(
@@ -684,7 +880,7 @@ def main() -> int:
                 if bid in prev_apps_by_id:
                     print(f"  [fallback] Keeping previous cached entry for {bid}")
                     add_app(
-                        prev_apps_by_id[bid],
+                        finalize_app_entry(prev_apps_by_id[bid], site_base_url=site_base_url),
                         {
                             "origin": "upstream",
                             "sourceName": src_cfg.get("name") or src_cfg.get("url"),
@@ -707,27 +903,36 @@ def main() -> int:
                 },
             )
 
+    if not apps:
+        print("Error: Zero apps built. Refusing to overwrite source.json with an empty apps[] list.", file=sys.stderr)
+        return 1
+
     src_info = config.get("source") or {}
+    source_icon_url = (src_info.get("iconURL") or "").strip()
+    if not is_valid_http_url(source_icon_url):
+        if (ICONS_DIR / "source-icon.png").exists() and site_base_url:
+            source_icon_url = f"{site_base_url}/icons/source-icon.png"
+        else:
+            source_icon_url = apps[0]["iconURL"]
+
     source_json: dict[str, Any] = {
-        "name": src_info.get("name") or "My Feather Source",
-        "identifier": src_info.get("identifier") or "com.custom.feather.source",
-        "subtitle": src_info.get("subtitle") or "Auto-updated personal IPA repository",
-        "description": src_info.get("description") or "Managed with Feather Repo Builder",
-        "iconURL": src_info.get("iconURL") or "",
-        "headerURL": src_info.get("headerURL") or "",
-        "website": src_info.get("website") or "",
+        "name": (src_info.get("name") or "KVSource").strip(),
+        "identifier": (src_info.get("identifier") or "com.kivisolipse.kvsource").strip(),
+        "subtitle": (src_info.get("subtitle") or "自动更新的个人 iOS IPA 应用源").strip(),
+        "description": (src_info.get("description") or "Managed with KVSource").strip(),
+        "iconURL": source_icon_url,
         "tintColor": normalize_tint_color(src_info.get("tintColor")) or "0A84FF",
+        "nsfw": bool(src_info.get("nsfw", False)),
         "featuredApps": [a["bundleIdentifier"] for a in apps[:5]],
         "apps": apps,
         "news": src_info.get("news") or [],
     }
-    if src_info.get("sourceURL"):
-        source_json["sourceURL"] = src_info["sourceURL"]
-
-    # Clean empty optional string fields on root
-    for opt_key in ("headerURL", "iconURL", "website"):
-        if not source_json.get(opt_key):
-            source_json.pop(opt_key, None)
+    if is_valid_http_url(src_info.get("headerURL")):
+        source_json["headerURL"] = src_info["headerURL"].strip()
+    if is_valid_http_url(src_info.get("website")):
+        source_json["website"] = src_info["website"].strip()
+    if is_valid_http_url(src_info.get("sourceURL")):
+        source_json["sourceURL"] = src_info["sourceURL"].strip()
 
     save_json(CACHE_PATH, cache)
     save_json(SOURCE_PATH, source_json)

@@ -45,6 +45,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/build_source.py
 
+      - name: Validate source.json (Feather & AltStore v2 schema)
+        run: python3 scripts/validate_source.py
+
       - name: Commit updated source files
         run: |
           git config user.name "github-actions[bot]"
@@ -55,6 +58,7 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "chore: auto-update Feather source ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git pull --rebase --autostash origin main || true
             git push
           fi
 

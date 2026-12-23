@@ -36,6 +36,7 @@ class IpaMetadata:
     min_os_version: Optional[str] = None
     size: Optional[int] = None
     icon_names: Optional[list[str]] = None
+    privacy: Optional[dict[str, str]] = None
 
 
 def _extract_primary_icon_names(plist_data: dict) -> list[str]:
@@ -60,7 +61,6 @@ def _extract_primary_icon_names(plist_data: dict) -> list[str]:
         for f in legacy:
             if isinstance(f, str) and f:
                 names.append(f)
-    # Deduplicate preserving order
     seen: set[str] = set()
     out: list[str] = []
     for n in names:
@@ -68,6 +68,16 @@ def _extract_primary_icon_names(plist_data: dict) -> list[str]:
             seen.add(n)
             out.append(n)
     return out
+
+
+def _extract_privacy_descriptions(plist_data: dict) -> dict[str, str]:
+    privacy: dict[str, str] = {}
+    for k, v in plist_data.items():
+        if isinstance(k, str) and k.startswith("NS") and k.endswith("UsageDescription") and isinstance(v, str):
+            val = v.strip()
+            if val:
+                privacy[k] = val
+    return dict(sorted(privacy.items()))
 
 
 def _parse_plist_bytes(raw: bytes, size: Optional[int] = None) -> IpaMetadata:
@@ -90,6 +100,7 @@ def _parse_plist_bytes(raw: bytes, size: Optional[int] = None) -> IpaMetadata:
         min_os_version=str(min_os) if min_os else None,
         size=size,
         icon_names=_extract_primary_icon_names(data),
+        privacy=_extract_privacy_descriptions(data),
     )
 
 

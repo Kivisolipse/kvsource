@@ -7,7 +7,7 @@
     "tintColor": "0A84FF",
     "website": "https://kivisolipse.github.io/kvsource/",
     "sourceURL": "https://kivisolipse.github.io/kvsource/source.json",
-    "iconURL": "",
+    "iconURL": "https://kivisolipse.github.io/kvsource/icons/source-icon.png",
     "headerURL": ""
   },
   "githubApps": [
@@ -55,7 +55,13 @@
       "localizedDescription": "免费开源的 iOS YouTube 增强与下载客户端，内置 SponsorBlock、后台播放、画中画、视频下载及界面定制（含 Liquid Glass 风格）。默认匹配 iOS 17+ 版本，若需 iOS 16 版本可在网页 GUI 中将正则改为 iOS16。",
       "iconURL": "",
       "tintColor": "FF0000",
-      "category": "entertainment",
+      "category": "photo-video",
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/glass-home.png",
+        "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/video-player.png",
+        "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/download-library.png",
+        "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/glass-settings.png"
+      ],
       "assetRegex": "YTKACE_.*_YouTube_(?!iOS16).*\\.ipa$",
       "includePrereleases": false,
       "inspectIpa": true,

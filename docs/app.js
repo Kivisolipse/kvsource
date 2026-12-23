@@ -377,9 +377,11 @@ function renderCatalog() {
         size: app.size,
         downloadURL: app.downloadURL,
       };
-      const verLabel = latest.buildVersion && latest.buildVersion !== latest.version
-        ? `v${latest.version} (${latest.buildVersion})`
-        : `v${latest.version}`;
+      const verLabel = latest.marketingVersion
+        ? `v${latest.marketingVersion}`
+        : latest.buildVersion && latest.buildVersion !== latest.version
+          ? `v${latest.version} (${latest.buildVersion})`
+          : `v${latest.version}`;
       const verCount = (app.versions || []).length;
 
       return `
@@ -411,7 +413,7 @@ function renderCatalog() {
               </button>
               ${
                 latest.downloadURL
-                  ? `<a class="btn btn-sm btn-soft" href="${escapeHtml(latest.downloadURL)}" target="_blank" rel="noopener">下载 IPA</a>`
+                  ? `<a class="btn btn-sm btn-soft" href="feather://install/${escapeHtml(latest.downloadURL)}" title="直接在 Feather 中下载并安装此 IPA">Feather 安装</a>`
                   : ""
               }
             </div>
@@ -459,14 +461,15 @@ function showAppDetailModal(bundleId) {
         <div class="version-card">
           <div class="version-card-head">
             <div>
-              <strong>v${escapeHtml(v.version)}</strong>
+              <strong>v${escapeHtml(v.marketingVersion || v.version)}</strong>
               ${v.buildVersion ? `<span class="badge badge-neutral">Build ${escapeHtml(v.buildVersion)}</span>` : ""}
               ${idx === 0 ? `<span class="badge badge-github">最新</span>` : ""}
               ${v.minOSVersion ? `<span class="badge badge-neutral">iOS ${escapeHtml(v.minOSVersion)}+</span>` : ""}
             </div>
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span style="font-size:12px;color:var(--text-muted);">${formatBytes(v.size)} · ${formatDate(v.date)}</span>
-              <a class="btn btn-sm btn-soft" href="${escapeHtml(v.downloadURL)}" target="_blank" rel="noopener">下载</a>
+              <a class="btn btn-sm btn-soft" href="feather://install/${escapeHtml(v.downloadURL)}">Feather 安装</a>
+              <a class="btn btn-sm" href="${escapeHtml(v.downloadURL)}" target="_blank" rel="noopener">下载 IPA</a>
             </div>
           </div>
           ${v.localizedDescription ? `<div class="version-notes">${escapeHtml(v.localizedDescription)}</div>` : ""}
@@ -579,13 +582,14 @@ function renderManage() {
     ? cuApps
         .map((item, i) => {
           const v0 = (item.versions && item.versions[0]) || item;
+          const icon = resolveDisplayIcon(item);
           return `
       <div class="config-row">
         <div class="config-row-main">
           <div class="config-row-icon">
             ${
-              item.iconURL
-                ? `<img src="${escapeHtml(item.iconURL)}" alt="" onerror="this.remove();" />`
+              icon
+                ? `<img src="${escapeHtml(icon)}" alt="" onerror="this.remove();" />`
                 : escapeHtml((item.name || "C").charAt(0).toUpperCase())
             }
           </div>
@@ -1475,7 +1479,7 @@ async function verifyAndSaveAuth() {
 function generateQrSvg(text, size = 210) {
   const modules = encodeQrMatrix(text);
   const n = modules.length;
-  const quiet = 2;
+  const quiet = 4;
   const total = n + quiet * 2;
   let paths = "";
   for (let r = 0; r < n; r++) {
