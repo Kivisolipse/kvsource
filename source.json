@@ -1,9 +1,9 @@
 {
-  "name": "Kivisolipse Feather 源",
-  "identifier": "com.kivisolipse.feather.source",
+  "name": "KVSource",
+  "identifier": "com.kivisolipse.kvsource",
   "subtitle": "自动更新的个人 iOS IPA 应用源",
   "description": "自动追踪 GitHub Releases、精选第三方源及自传 IPA，兼容 Feather / AltStore / SideStore。",
-  "website": "https://kivisolipse.github.io/feather-repo/",
+  "website": "https://kivisolipse.github.io/kvsource/",
   "tintColor": "0A84FF",
   "featuredApps": [
     "azki.moye.MeloX",
@@ -184,5 +184,5 @@
     }
   ],
   "news": [],
-  "sourceURL": "https://kivisolipse.github.io/feather-repo/source.json"
+  "sourceURL": "https://kivisolipse.github.io/kvsource/source.json"
 }

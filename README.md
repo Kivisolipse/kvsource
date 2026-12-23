@@ -18,18 +18,18 @@
 3. 前往 **Actions → Update Feather Source & Deploy Pages** 点击 **Run workflow** 运行一次
 
 构建完成后：
-- **Feather 源链接**：`https://kivisolipse.github.io/feather-repo/source.json`
-- **Web GUI 管理台**：`https://kivisolipse.github.io/feather-repo/`
+- **Feather 源链接**：`https://kivisolipse.github.io/kvsource/source.json`
+- **Web GUI 管理台**：`https://kivisolipse.github.io/kvsource/`
 
 ### 2. 在 Feather 中添加源
 
 - 打开网页管理台，点击 **「在 Feather 中添加」**（或点击 **「扫码导入」** 用 iPhone 相机扫码）
-- 或在 Feather 中手动添加源 URL：`https://kivisolipse.github.io/feather-repo/source.json`
+- 或在 Feather 中手动添加源 URL：`https://kivisolipse.github.io/kvsource/source.json`
 
 ### 3. 在网页 GUI 中直接加 App（推荐）
 
 1. 在 GitHub 生成一个仅限本仓库的 [Fine-grained Personal Access Token](https://github.com/settings/personal-access-tokens/new)：
-   - **Repository access**：仅选择 `feather-repo`
+   - **Repository access**：仅选择 `kvsource`
    - **Permissions**：
      - `Contents`：`Read and write`
      - `Actions`：`Read and write`
