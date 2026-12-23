@@ -27,12 +27,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-from inspect_ipa import IpaMetadata, inspect_remote_ipa
+from inspect_ipa import IpaMetadata, extract_remote_ipa_icon, inspect_remote_ipa
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT_DIR / "config.json"
 SOURCE_PATH = ROOT_DIR / "source.json"
 DOCS_DIR = ROOT_DIR / "docs"
+ICONS_DIR = DOCS_DIR / "icons"
 CACHE_PATH = ROOT_DIR / ".cache" / "ipa_meta.json"
 
 USER_AGENT = "FeatherRepoBuilder/1.0 (+https://github.com)"
@@ -129,6 +130,7 @@ def inspect_cached_ipa(
             build_version=cached.get("build_version"),
             min_os_version=cached.get("min_os_version"),
             size=cached.get("size"),
+            icon_names=cached.get("icon_names"),
         )
     try:
         meta = inspect_remote_ipa(url, known_size=known_size, timeout=20)
@@ -139,11 +141,86 @@ def inspect_cached_ipa(
             "build_version": meta.build_version,
             "min_os_version": meta.min_os_version,
             "size": meta.size or known_size,
+            "icon_names": meta.icon_names,
         }
         return meta
     except Exception as exc:
         print(f"  [warn] IPA inspect failed for {url}: {exc}", file=sys.stderr)
         return None
+
+
+def lookup_itunes_icon(bundle_id: str) -> Optional[str]:
+    """Query Apple iTunes Lookup API for official 512px App Store icon."""
+    if not bundle_id or "." not in bundle_id:
+        return None
+    try:
+        url = f"https://itunes.apple.com/lookup?bundleId={urllib.request.quote(bundle_id)}"
+        data = http_get_json(url, timeout=15)
+        results = data.get("results") or []
+        if results and isinstance(results[0], dict):
+            return results[0].get("artworkUrl512") or results[0].get("artworkUrl100")
+    except Exception:
+        return None
+    return None
+
+
+def get_site_base_url(config: dict[str, Any]) -> str:
+    src = config.get("source") or {}
+    website = (src.get("website") or "").strip().rstrip("/")
+    if website.startswith(("http://", "https://")):
+        return website
+    src_url = (src.get("sourceURL") or "").strip()
+    if src_url.startswith(("http://", "https://")) and "/" in src_url[8:]:
+        return src_url.rsplit("/", 1)[0]
+    return ""
+
+
+def resolve_app_icon(
+    explicit_icon_url: str,
+    bundle_id: str,
+    latest_ipa_url: str,
+    latest_ipa_size: Optional[int],
+    icon_names: Optional[list[str]],
+    site_base_url: str,
+    fallback_url: str = "",
+) -> str:
+    """
+    Resolve an authentic app icon URL:
+      1. Explicit user-configured iconURL in config.json
+      2. Primary AppIcon extracted directly from the .ipa (decoded from Apple CgBI -> docs/icons/<bundleId>.png)
+      3. Official App Store artwork via Apple iTunes Lookup API (great for tweaked App Store IPAs like YouTube)
+      4. Fallback URL (if any)
+    """
+    if explicit_icon_url and explicit_icon_url.strip():
+        return explicit_icon_url.strip()
+
+    safe_bid = re.sub(r"[^A-Za-z0-9._-]+", "_", bundle_id or "app")
+    local_icon = ICONS_DIR / f"{safe_bid}.png"
+
+    if latest_ipa_url and site_base_url:
+        try:
+            png_bytes = extract_remote_ipa_icon(
+                latest_ipa_url, known_size=latest_ipa_size, icon_names=icon_names, timeout=20
+            )
+            if png_bytes:
+                ICONS_DIR.mkdir(parents=True, exist_ok=True)
+                local_icon.write_bytes(png_bytes)
+                print(f"  [icon] Extracted real IPA icon -> docs/icons/{safe_bid}.png")
+                return f"{site_base_url}/icons/{safe_bid}.png"
+        except Exception as exc:
+            print(f"  [warn] IPA icon extract failed for {bundle_id}: {exc}", file=sys.stderr)
+            if local_icon.exists():
+                return f"{site_base_url}/icons/{safe_bid}.png"
+
+    itunes_icon = lookup_itunes_icon(bundle_id)
+    if itunes_icon:
+        print(f"  [icon] Resolved official App Store icon for {bundle_id}")
+        return itunes_icon
+
+    if local_icon.exists() and site_base_url:
+        return f"{site_base_url}/icons/{safe_bid}.png"
+
+    return fallback_url
 
 
 def truncate_text(text: str, max_len: int = 1800) -> str:
@@ -231,6 +308,7 @@ def build_github_app(
     item: dict[str, Any],
     cache: dict[str, dict[str, Any]],
     warnings: list[str],
+    site_base_url: str = "",
 ) -> Optional[dict[str, Any]]:
     repo = item.get("repo", "").strip().strip("/")
     if not repo or "/" not in repo:
@@ -260,6 +338,7 @@ def build_github_app(
     versions: list[dict[str, Any]] = []
     detected_bundle_id: Optional[str] = None
     detected_name: Optional[str] = None
+    latest_icon_names: Optional[list[str]] = None
 
     for rel in releases:
         if rel.get("draft"):
@@ -288,6 +367,8 @@ def build_github_app(
                 detected_bundle_id = meta.bundle_identifier
             if not detected_name and meta.name:
                 detected_name = meta.name
+            if latest_icon_names is None and meta.icon_names:
+                latest_icon_names = meta.icon_names
 
         if version_source == "tag":
             ver_str = tag_ver
@@ -296,8 +377,6 @@ def build_github_app(
             ver_str = (meta.version if meta and meta.version else tag_ver)
             build_ver = meta.build_version if meta else None
         else:
-            # auto: prefer IPA CFBundleShortVersionString for accurate Feather/AltStore matching,
-            # and keep tag_ver in buildVersion or release notes if they differ.
             ver_str = (meta.version if meta and meta.version else tag_ver)
             build_ver = meta.build_version if meta else None
 
@@ -319,7 +398,6 @@ def build_github_app(
         elif meta and meta.min_os_version:
             v_entry["minOSVersion"] = meta.min_os_version
 
-        # GitHub REST API sometimes includes digest like "sha256:..."
         digest = matched_asset.get("digest") or ""
         if isinstance(digest, str) and digest.startswith("sha256:"):
             v_entry["sha256"] = digest.split(":", 1)[1]
@@ -335,14 +413,24 @@ def build_github_app(
     owner_name = (repo_info.get("owner") or {}).get("login") or repo.split("/")[0]
     owner_avatar = (repo_info.get("owner") or {}).get("avatar_url") or ""
     repo_desc = repo_info.get("description") or f"GitHub release from {repo}"
+    bundle_id = item.get("bundleIdentifier") or detected_bundle_id or f"com.github.{repo.replace('/', '.').lower()}"
+    icon_url = resolve_app_icon(
+        explicit_icon_url=item.get("iconURL") or "",
+        bundle_id=bundle_id,
+        latest_ipa_url=versions[0]["downloadURL"],
+        latest_ipa_size=versions[0]["size"],
+        icon_names=latest_icon_names,
+        site_base_url=site_base_url,
+        fallback_url=owner_avatar,
+    )
 
     app = {
         "name": item.get("name") or detected_name or repo_info.get("name") or repo.split("/")[1],
-        "bundleIdentifier": item.get("bundleIdentifier") or detected_bundle_id or f"com.github.{repo.replace('/', '.').lower()}",
+        "bundleIdentifier": bundle_id,
         "developerName": item.get("developerName") or owner_name,
         "subtitle": item.get("subtitle") or truncate_text(repo_desc, 80),
         "localizedDescription": item.get("localizedDescription") or repo_desc,
-        "iconURL": item.get("iconURL") or owner_avatar,
+        "iconURL": icon_url,
         "tintColor": item.get("tintColor"),
         "category": item.get("category") or "other",
         "screenshotURLs": item.get("screenshotURLs") or [],
@@ -421,6 +509,7 @@ def build_custom_app(
     item: dict[str, Any],
     cache: dict[str, dict[str, Any]],
     warnings: list[str],
+    site_base_url: str = "",
 ) -> Optional[dict[str, Any]]:
     raw_versions = list(item.get("versions") or [])
     if not raw_versions and item.get("downloadURL"):
@@ -445,6 +534,7 @@ def build_custom_app(
     inspect_ipa = bool(item.get("inspectIpa", True))
     detected_bundle_id: Optional[str] = None
     detected_name: Optional[str] = None
+    latest_icon_names: Optional[list[str]] = None
     built_versions: list[dict[str, Any]] = []
 
     print(f"[Custom] Processing {item.get('name') or item.get('bundleIdentifier') or 'custom app'} ...")
@@ -457,6 +547,7 @@ def build_custom_app(
             not item.get("bundleIdentifier")
             or not v.get("version")
             or not known_size
+            or not item.get("iconURL")
         )
         meta = inspect_cached_ipa(dl_url, known_size, cache, enabled=needs_inspect)
         if meta:
@@ -464,6 +555,8 @@ def build_custom_app(
                 detected_bundle_id = meta.bundle_identifier
             if not detected_name and meta.name:
                 detected_name = meta.name
+            if latest_icon_names is None and meta.icon_names:
+                latest_icon_names = meta.icon_names
 
         v_entry: dict[str, Any] = {
             "version": str(v.get("version") or (meta.version if meta and meta.version else "1.0.0")),
@@ -481,13 +574,24 @@ def build_custom_app(
     if not built_versions:
         return None
 
+    bundle_id = item.get("bundleIdentifier") or detected_bundle_id or "com.custom.ipa"
+    icon_url = resolve_app_icon(
+        explicit_icon_url=item.get("iconURL") or "",
+        bundle_id=bundle_id,
+        latest_ipa_url=built_versions[0]["downloadURL"],
+        latest_ipa_size=built_versions[0]["size"],
+        icon_names=latest_icon_names,
+        site_base_url=site_base_url,
+        fallback_url="",
+    )
+
     app = {
         "name": item.get("name") or detected_name or "Custom IPA",
-        "bundleIdentifier": item.get("bundleIdentifier") or detected_bundle_id or "com.custom.ipa",
+        "bundleIdentifier": bundle_id,
         "developerName": item.get("developerName") or "Custom",
         "subtitle": item.get("subtitle") or "自传 IPA",
         "localizedDescription": item.get("localizedDescription") or "用户自定义上传的 IPA 应用。",
-        "iconURL": item.get("iconURL") or "",
+        "iconURL": icon_url,
         "tintColor": item.get("tintColor"),
         "category": item.get("category") or "other",
         "screenshotURLs": item.get("screenshotURLs") or [],
@@ -502,6 +606,7 @@ def main() -> int:
         print(f"Error: {CONFIG_PATH} not found or empty.", file=sys.stderr)
         return 1
 
+    site_base_url = get_site_base_url(config)
     prev_source = load_json(SOURCE_PATH, default={}) or {}
     prev_apps_by_id: dict[str, dict[str, Any]] = {
         a.get("bundleIdentifier", ""): a
@@ -518,7 +623,6 @@ def main() -> int:
     def add_app(app: dict[str, Any], origin_meta: dict[str, Any]) -> None:
         bid = app["bundleIdentifier"]
         if bid in seen_bundle_ids:
-            # Merge versions if same bundleIdentifier appears twice
             for existing in apps:
                 if existing["bundleIdentifier"] == bid:
                     merged_v = existing["versions"] + app["versions"]
@@ -535,7 +639,7 @@ def main() -> int:
     for item in config.get("githubApps") or []:
         if item.get("enabled", True) is False:
             continue
-        app = build_github_app(item, cache, warnings)
+        app = build_github_app(item, cache, warnings, site_base_url=site_base_url)
         if app:
             add_app(
                 app,
@@ -547,7 +651,6 @@ def main() -> int:
                 },
             )
         else:
-            # Fallback to previous cached app entry if available
             fb_id = item.get("bundleIdentifier")
             if fb_id and fb_id in prev_apps_by_id:
                 print(f"  [fallback] Keeping previous cached entry for {fb_id}")
@@ -577,7 +680,6 @@ def main() -> int:
                     },
                 )
         else:
-            # Fallback for explicitly included bundle IDs
             for bid in src_cfg.get("includeBundleIds") or []:
                 if bid in prev_apps_by_id:
                     print(f"  [fallback] Keeping previous cached entry for {bid}")
@@ -595,7 +697,7 @@ def main() -> int:
     for item in config.get("customApps") or []:
         if item.get("enabled", True) is False:
             continue
-        app = build_custom_app(item, cache, warnings)
+        app = build_custom_app(item, cache, warnings, site_base_url=site_base_url)
         if app:
             add_app(
                 app,

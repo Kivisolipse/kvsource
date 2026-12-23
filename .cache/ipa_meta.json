@@ -5,7 +5,12 @@
     "version": "2.0",
     "build_version": "9110601",
     "min_os_version": "26.0",
-    "size": 29975508
+    "size": 29975508,
+    "icon_names": [
+      "AppIcon",
+      "AppIcon60x60",
+      "AppIcon76x76"
+    ]
   },
   "https://github.com/youshen2/MeloX/releases/download/v1.6.0/MeloX-iOS-no-watch-unsigned.ipa": {
     "bundle_identifier": "moye.MeloX",
@@ -13,7 +18,12 @@
     "version": "2.0",
     "build_version": "9110600",
     "min_os_version": "26.0",
-    "size": 29832862
+    "size": 29832862,
+    "icon_names": [
+      "AppIcon",
+      "AppIcon60x60",
+      "AppIcon76x76"
+    ]
   },
   "https://github.com/antigluten/amgi/releases/download/v0.3.0/AmgiApp-unsigned.ipa": {
     "bundle_identifier": "com.amgiapp.AmgiApp",
@@ -21,7 +31,12 @@
     "version": "0.3.0",
     "build_version": "8",
     "min_os_version": "18.0",
-    "size": 39858824
+    "size": 39858824,
+    "icon_names": [
+      "Dojang",
+      "Dojang60x60",
+      "Dojang76x76"
+    ]
   },
   "https://github.com/antigluten/amgi/releases/download/v0.2.0/AmgiApp-unsigned.ipa": {
     "bundle_identifier": "com.amgiapp.AmgiApp",
@@ -29,7 +44,12 @@
     "version": "0.2.0",
     "build_version": "7",
     "min_os_version": "18.0",
-    "size": 30673974
+    "size": 30673974,
+    "icon_names": [
+      "AppIcon",
+      "AppIcon60x60",
+      "AppIcon76x76"
+    ]
   },
   "https://github.com/antigluten/amgi/releases/download/v0.1.0/AmgiApp-unsigned.ipa": {
     "bundle_identifier": "com.amgiapp.AmgiApp",
@@ -37,7 +57,12 @@
     "version": "0.1.0",
     "build_version": "6",
     "min_os_version": "18.0",
-    "size": 29862010
+    "size": 29862010,
+    "icon_names": [
+      "AppIcon",
+      "AppIcon60x60",
+      "AppIcon76x76"
+    ]
   },
   "https://github.com/antigluten/amgi/releases/download/v0.0.5/AmgiApp-unsigned.ipa": {
     "bundle_identifier": "com.amgiapp.AmgiApp",
@@ -45,7 +70,12 @@
     "version": "0.1.0",
     "build_version": "1",
     "min_os_version": "18.0",
-    "size": 28277117
+    "size": 28277117,
+    "icon_names": [
+      "AppIcon",
+      "AppIcon60x60",
+      "AppIcon76x76"
+    ]
   },
   "https://github.com/antigluten/amgi/releases/download/v0.0.3/AmgiApp-unsigned.ipa": {
     "bundle_identifier": "com.amgiapp.AmgiApp",
@@ -53,7 +83,12 @@
     "version": "0.1.0",
     "build_version": "1",
     "min_os_version": "18.0",
-    "size": 10889780
+    "size": 10889780,
+    "icon_names": [
+      "AppIcon",
+      "AppIcon60x60",
+      "AppIcon76x76"
+    ]
   },
   "https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_21.51.1.ipa": {
     "bundle_identifier": "com.google.ios.youtube",
@@ -61,7 +96,12 @@
     "version": "21.51.1",
     "build_version": "21.51.1",
     "min_os_version": "17.0",
-    "size": 146940564
+    "size": 146940564,
+    "icon_names": [
+      "logo_youtube_2024_q4_color",
+      "logo_youtube_2024_q4_color60x60",
+      "logo_youtube_2024_q4_color76x76"
+    ]
   },
   "https://github.com/itzzace/ytkace/releases/download/v1.3.0/YTKACE_1.3.0_YouTube_21.51.1.ipa": {
     "bundle_identifier": "com.google.ios.youtube",
@@ -69,7 +109,12 @@
     "version": "21.51.1",
     "build_version": "21.51.1",
     "min_os_version": "17.0",
-    "size": 146933347
+    "size": 146933347,
+    "icon_names": [
+      "logo_youtube_2024_q4_color",
+      "logo_youtube_2024_q4_color60x60",
+      "logo_youtube_2024_q4_color76x76"
+    ]
   },
   "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_21.50.4.ipa": {
     "bundle_identifier": "com.google.ios.youtube",
@@ -77,7 +122,12 @@
     "version": "21.50.4",
     "build_version": "21.50.4",
     "min_os_version": "17.0",
-    "size": 146182910
+    "size": 146182910,
+    "icon_names": [
+      "logo_youtube_2024_q4_color",
+      "logo_youtube_2024_q4_color60x60",
+      "logo_youtube_2024_q4_color76x76"
+    ]
   },
   "https://github.com/itzzace/ytkace/releases/download/v1.2.1/YTKACE_1.2.1_YouTube_21.49.5.ipa": {
     "bundle_identifier": "com.google.ios.youtube",
@@ -85,7 +135,12 @@
     "version": "21.49.5",
     "build_version": "21.49.5",
     "min_os_version": "17.0",
-    "size": 145153499
+    "size": 145153499,
+    "icon_names": [
+      "logo_youtube_2024_q4_color",
+      "logo_youtube_2024_q4_color60x60",
+      "logo_youtube_2024_q4_color76x76"
+    ]
   },
   "https://github.com/itzzace/ytkace/releases/download/v1.2.0/YTKACE_1.2.0_YouTube_21.47.6.ipa": {
     "bundle_identifier": "com.google.ios.youtube",
@@ -93,6 +148,11 @@
     "version": "21.47.6",
     "build_version": "21.47.6",
     "min_os_version": "17.0",
-    "size": 143520669
+    "size": 143520669,
+    "icon_names": [
+      "logo_youtube_2024_q4_color",
+      "logo_youtube_2024_q4_color60x60",
+      "logo_youtube_2024_q4_color76x76"
+    ]
   }
 }

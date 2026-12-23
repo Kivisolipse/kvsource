@@ -490,17 +490,30 @@ function renderManage() {
   $("cnt-upstream").textContent = String(upSources.length);
   $("cnt-custom").textContent = String(cuApps.length);
 
+  const builtIconByBid = new Map(
+    (state.source?.apps || []).map((a) => [a.bundleIdentifier, a.iconURL || ""])
+  );
+  const builtIconByName = new Map(
+    (state.source?.apps || []).map((a) => [a.name, a.iconURL || ""])
+  );
+  const resolveDisplayIcon = (item) =>
+    item.iconURL ||
+    (item.bundleIdentifier && builtIconByBid.get(item.bundleIdentifier)) ||
+    (item.name && builtIconByName.get(item.name)) ||
+    "";
+
   // 1. GitHub apps list
   $("list-github").innerHTML = ghApps.length
     ? ghApps
-        .map(
-          (item, i) => `
+        .map((item, i) => {
+          const icon = resolveDisplayIcon(item);
+          return `
       <div class="config-row">
         <div class="config-row-main">
           <div class="config-row-icon">
             ${
-              item.iconURL
-                ? `<img src="${escapeHtml(item.iconURL)}" alt="" onerror="this.remove();" />`
+              icon
+                ? `<img src="${escapeHtml(icon)}" alt="" onerror="this.remove();" />`
                 : escapeHtml((item.name || item.repo || "G").charAt(0).toUpperCase())
             }
           </div>
@@ -521,8 +534,8 @@ function renderManage() {
           <button class="btn btn-sm btn-danger" type="button" data-del-gh="${i}">删除</button>
         </div>
       </div>
-    `
-        )
+    `;
+        })
         .join("")
     : `<div class="empty-state">尚未添加 GitHub Releases 应用，点击右上角「+ 添加」。</div>`;
 
@@ -690,7 +703,6 @@ async function probeGitHubRepo() {
     if (!$("gh-dev").value) $("gh-dev").value = info.owner?.login || "";
     if (!$("gh-subtitle").value && info.description) $("gh-subtitle").value = info.description.slice(0, 80);
     if (!$("gh-desc").value && info.description) $("gh-desc").value = info.description;
-    if (!$("gh-icon").value && info.owner?.avatar_url) $("gh-icon").value = info.owner.avatar_url;
 
     const ipaAssets = [];
     for (const rel of releases || []) {
