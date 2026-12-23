@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feather 自建源管理台</title>
+  <meta name="description" content="轻量化 Feather / AltStore 自建源展示与可视化管理台，支持 GitHub Releases 自动追踪、第三方源筛选与自定义 IPA 管理。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3Cpath d='M23.2 14.2a5.5 5.5 0 0 0-7.8-7.8L8.5 13.3V21h7.7zM19.5 10.5L7.5 22.5' fill='none' stroke='%23fff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+            <line x1="16" y1="8" x2="2" y2="22"></line>
+            <line x1="17.5" y1="15" x2="9" y2="15"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title" id="nav-source-name">Feather 自建源</div>
+          <div class="brand-sub" id="nav-repo-label">静态自动更新源 · GUI 管理台</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-trigger-sync" class="btn btn-sm hidden" type="button" title="立即触发 GitHub Actions 抓取最新更新">
+          立即同步
+        </button>
+        <button id="btn-github-connect" class="btn btn-sm" type="button">
+          <span id="github-status-dot" style="width:7px;height:7px;border-radius:50%;background:var(--text-muted);display:inline-block;"></span>
+          <span id="github-status-text">连接 GitHub</span>
+        </button>
+        <button id="btn-theme-toggle" class="btn btn-icon btn-sm" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Source Hero Card -->
+    <section class="source-header" aria-label="源概览">
+      <div class="source-meta">
+        <h1 id="hero-title">Feather 自建源</h1>
+        <p class="source-desc" id="hero-desc">自动追踪 GitHub Releases、精选第三方源与自定义 IPA。</p>
+        <div class="source-stats">
+          <span class="source-stat" id="stat-app-count">共 0 款应用</span>
+          <span class="source-stat" id="stat-updated-at">上次同步：加载中...</span>
+          <span class="source-stat" id="stat-identifier">ID: -</span>
+        </div>
+        <div class="source-url-row">
+          <code class="source-url-code" id="source-url-display">./source.json</code>
+          <button id="btn-copy-url" class="btn btn-sm" type="button">复制链接</button>
+        </div>
+      </div>
+
+      <div class="source-cta">
+        <a id="btn-add-feather" class="btn btn-primary" href="#">在 Feather 中添加</a>
+        <a id="btn-add-altstore" class="btn btn-soft" href="#">AltStore / SideStore</a>
+        <button id="btn-show-qr" class="btn" type="button">扫码导入</button>
+      </div>
+    </section>
+
+    <!-- Live Workflow Status Banner -->
+    <section id="workflow-banner" class="workflow-banner hidden" aria-live="polite">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="spinner" id="workflow-spinner"></span>
+        <span id="workflow-text">正在等待 GitHub Actions 构建完成...</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a id="workflow-link" class="btn btn-sm" href="#" target="_blank" rel="noopener">查看 Actions 日志</a>
+        <button id="btn-dismiss-workflow" class="btn btn-sm" type="button">关闭</button>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs & Filter -->
+    <div class="tabs-bar">
+      <div class="segmented" role="tablist" aria-label="视图切换">
+        <button id="tab-catalog" class="seg-btn active" role="tab" aria-selected="true" type="button">
+          应用目录 <span class="seg-count" id="count-catalog">0</span>
+        </button>
+        <button id="tab-manage" class="seg-btn" role="tab" aria-selected="false" type="button">
+          管理与添加 <span class="seg-count" id="count-manage">0</span>
+        </button>
+      </div>
+
+      <div id="catalog-filters" class="filter-bar">
+        <input id="search-apps" class="search-input" type="search" placeholder="搜索应用名、Bundle ID..." />
+        <button class="chip active" data-origin="all" type="button">全部</button>
+        <button class="chip" data-origin="github" type="button">GitHub</button>
+        <button class="chip" data-origin="upstream" type="button">第三方源</button>
+        <button class="chip" data-origin="custom" type="button">自传 IPA</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: Catalog View -->
+    <section id="view-catalog" aria-labelledby="tab-catalog">
+      <div id="catalog-warnings" class="notice notice-warn hidden"></div>
+      <div id="app-grid" class="app-grid"></div>
+      <div id="catalog-empty" class="panel empty-state hidden">
+        暂无匹配的应用。你可以切换到「管理与添加」添加新的 App。
+      </div>
+    </section>
+
+    <!-- TAB 2: Manage & Add View -->
+    <section id="view-manage" class="hidden" aria-labelledby="tab-manage">
+      <!-- Sticky Save Bar when dirty -->
+      <div id="dirty-bar" class="dirty-bar hidden">
+        <div class="dirty-info">
+          <span>● 配置已修改，尚未同步到仓库</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-discard-changes" class="btn btn-sm" type="button">撤销</button>
+          <button id="btn-export-config" class="btn btn-sm" type="button">导出 config.json</button>
+          <button id="btn-save-github" class="btn btn-primary btn-sm" type="button">保存到 GitHub 并自动构建</button>
+        </div>
+      </div>
+
+      <!-- Quick Add Action Tiles -->
+      <div class="actions-strip">
+        <button id="btn-open-add-github" class="add-tile" type="button">
+          <div class="add-tile-icon badge-github">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </div>
+          <div>
+            <h3>+ GitHub Releases 应用</h3>
+            <p>输入仓库名自动探测 .ipa，定时检查新版</p>
+          </div>
+        </button>
+
+        <button id="btn-open-add-upstream" class="add-tile" type="button">
+          <div class="add-tile-icon badge-upstream">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+          </div>
+          <div>
+            <h3>+ 第三方源精选</h3>
+            <p>拉取任意 AltStore / Feather 源，勾选想要的 App</p>
+          </div>
+        </button>
+
+        <button id="btn-open-add-custom" class="add-tile" type="button">
+          <div class="add-tile-icon badge-custom">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <div>
+            <h3>+ 上传 / 自定义 IPA</h3>
+            <p>浏览器内解析 .ipa 信息，支持仓库 Release 与外部直链</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Panel 1: GitHub Releases -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">GitHub Releases 自动追踪 <span class="badge badge-github" id="cnt-github">0</span></h2>
+          <button class="btn btn-sm" id="btn-panel-add-github" type="button">+ 添加</button>
+        </div>
+        <div id="list-github" class="config-list"></div>
+      </div>
+
+      <!-- Panel 2: Upstream Sources -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">第三方源精选 <span class="badge badge-upstream" id="cnt-upstream">0</span></h2>
+          <button class="btn btn-sm" id="btn-panel-add-upstream" type="button">+ 添加</button>
+        </div>
+        <div id="list-upstream" class="config-list"></div>
+      </div>
+
+      <!-- Panel 3: Custom IPAs -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">自定义 / 自传 IPA <span class="badge badge-custom" id="cnt-custom">0</span></h2>
+          <button class="btn btn-sm" id="btn-panel-add-custom" type="button">+ 添加</button>
+        </div>
+        <div id="list-custom" class="config-list"></div>
+      </div>
+
+      <!-- Panel 4: Source Settings -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">源基本信息设置</h2>
+          <button class="btn btn-sm" id="btn-export-config-bottom" type="button">查看 / 导出 JSON</button>
+        </div>
+        <div class="form-grid">
+          <label class="form-field">
+            <span class="form-label">源名称</span>
+            <input id="src-name" class="input" type="text" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">源标识符 (identifier)</span>
+            <input id="src-identifier" class="input input-mono" type="text" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">副标题</span>
+            <input id="src-subtitle" class="input" type="text" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">主题色 (Hex)</span>
+            <input id="src-tint" class="input input-mono" type="text" placeholder="0A84FF" />
+          </label>
+          <label class="form-field full">
+            <span class="form-label">源描述</span>
+            <textarea id="src-desc" class="textarea" rows="2"></textarea>
+          </label>
+          <label class="form-field">
+            <span class="form-label">源 JSON 地址 (sourceURL)</span>
+            <input id="src-source-url" class="input input-mono" type="url" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">网站地址 (website)</span>
+            <input id="src-website" class="input input-mono" type="url" />
+          </label>
+          <label class="form-field full">
+            <span class="form-label">源图标 URL (iconURL，可选)</span>
+            <input id="src-icon-url" class="input input-mono" type="url" placeholder="https://..." />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: Add / Edit GitHub App -->
+  <div id="modal-github" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-github-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-github-title">添加 GitHub Releases 应用</h2>
+        <button class="btn btn-sm btn-icon" data-close-modal="modal-github" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="gh-edit-index" value="-1" />
+        <div class="form-grid" style="padding:0;">
+          <div class="form-field full">
+            <label class="form-label" for="gh-repo">GitHub 仓库 (owner/repo 或完整链接)</label>
+            <div class="input-group">
+              <input id="gh-repo" class="input input-mono" type="text" placeholder="例如 youshen2/MeloX 或 https://github.com/..." />
+              <button id="btn-probe-github" class="btn btn-soft" type="button">自动探测</button>
+            </div>
+            <div id="gh-probe-result" class="hidden" style="margin-top:8px;"></div>
+          </div>
+
+          <label class="form-field">
+            <span class="form-label">应用名称</span>
+            <input id="gh-name" class="input" type="text" placeholder="留空自动读取" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">Bundle ID <span class="form-hint">可留空，构建时自动从 IPA 读取</span></span>
+            <input id="gh-bundle-id" class="input input-mono" type="text" placeholder="com.example.app" />
+          </label>
+          <label class="form-field full">
+            <span class="form-label">IPA 文件名正则 (assetRegex) <span class="form-hint">用于区分多架构/无 Watch 版</span></span>
+            <input id="gh-regex" class="input input-mono" type="text" value="\.ipa$" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">开发者名称</span>
+            <input id="gh-dev" class="input" type="text" placeholder="留空默认仓库作者" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">主题色 (Hex)</span>
+            <input id="gh-tint" class="input input-mono" type="text" placeholder="0A84FF" />
+          </label>
+          <label class="form-field full">
+            <span class="form-label">图标 URL (iconURL)</span>
+            <input id="gh-icon" class="input input-mono" type="url" placeholder="https://..." />
+          </label>
+          <label class="form-field full">
+            <span class="form-label">一句话简介 (subtitle)</span>
+            <input id="gh-subtitle" class="input" type="text" />
+          </label>
+          <label class="form-field full">
+            <span class="form-label">详细描述</span>
+            <textarea id="gh-desc" class="textarea" rows="3"></textarea>
+          </label>
+          <label class="form-field">
+            <span class="form-label">保留历史版本数</span>
+            <input id="gh-max-versions" class="input" type="number" min="1" max="20" value="5" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">版本号读取策略</span>
+            <select id="gh-version-source" class="select">
+              <option value="auto">自动（优先读取 IPA Info.plist）</option>
+              <option value="ipa">严格读取 IPA Info.plist</option>
+              <option value="tag">使用 GitHub Release Tag</option>
+            </select>
+          </label>
+          <div class="form-field full" style="flex-direction:row;align-items:center;gap:18px;padding-top:4px;">
+            <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;">
+              <input id="gh-prerelease" type="checkbox" /> 包含 Pre-release 测试版
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;">
+              <input id="gh-inspect" type="checkbox" checked /> 自动读取 IPA 内 Info.plist
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="modal-github" type="button">取消</button>
+        <button id="btn-save-github-item" class="btn btn-primary" type="button">确认加入配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Upstream Source -->
+  <div id="modal-upstream" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-upstream-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-upstream-title">从第三方源筛选应用</h2>
+        <button class="btn btn-sm btn-icon" data-close-modal="modal-upstream" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="up-edit-index" value="-1" />
+        <div class="form-grid" style="padding:0;">
+          <div class="form-field full">
+            <label class="form-label" for="up-url">第三方 AltStore / Feather 源 JSON 链接</label>
+            <div class="input-group">
+              <input id="up-url" class="input input-mono" type="url" placeholder="https://example.com/apps.json" />
+              <button id="btn-fetch-upstream" class="btn btn-soft" type="button">拉取应用列表</button>
+            </div>
+          </div>
+
+          <label class="form-field">
+            <span class="form-label">来源备注名</span>
+            <input id="up-name" class="input" type="text" placeholder="自动读取源名称" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">每款应用保留版本数</span>
+            <input id="up-max-versions" class="input" type="number" min="1" max="20" value="5" />
+          </label>
+
+          <!-- CORS fallback raw JSON paste -->
+          <div id="up-cors-fallback" class="form-field full hidden">
+            <div class="notice notice-warn">
+              该源服务器禁止浏览器跨域直接预览（不影响 GitHub Actions 后台抓取）。你可以直接填写下方 Bundle ID，或把该链接内容粘贴到这里可视化勾选：
+            </div>
+            <div class="input-group">
+              <textarea id="up-raw-json" class="textarea input-mono" rows="3" placeholder="粘贴第三方源 JSON 内容..."></textarea>
+            </div>
+            <button id="btn-parse-raw-upstream" class="btn btn-sm" type="button" style="align-self:flex-start;margin-top:6px;">解析粘贴的 JSON</button>
+          </div>
+
+          <!-- Interactive picker list -->
+          <div id="up-picker-box" class="form-field full hidden">
+            <div class="form-label">
+              <span>勾选要收录的应用（<span id="up-selected-count">0</span> 已选）</span>
+              <input id="up-picker-search" class="input" style="max-width:200px;height:28px;font-size:12px;" type="search" placeholder="筛选应用..." />
+            </div>
+            <div id="up-picker-list" class="upstream-picker"></div>
+          </div>
+
+          <label class="form-field full">
+            <span class="form-label">只收录以下 Bundle ID（每行一个；留空表示收录该源全部应用）</span>
+            <textarea id="up-include-ids" class="textarea input-mono" rows="4" placeholder="com.example.app1&#10;com.example.app2"></textarea>
+          </label>
+          <label class="form-field full">
+            <span class="form-label">排除 Bundle ID（可选，每行一个）</span>
+            <textarea id="up-exclude-ids" class="textarea input-mono" rows="2"></textarea>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="modal-upstream" type="button">取消</button>
+        <button id="btn-save-upstream-item" class="btn btn-primary" type="button">确认加入配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Custom / Self-Uploaded IPA -->
+  <div id="modal-custom" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-custom-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-custom-title">添加 / 上传自定义 IPA</h2>
+        <button class="btn btn-sm btn-icon" data-close-modal="modal-custom" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="cu-edit-index" value="-1" />
+
+        <!-- Step 1: Local IPA inspector dropzone -->
+        <div id="ipa-dropzone" class="dropzone" tabindex="0" role="button" aria-label="选择或拖拽本地 IPA 文件解析信息">
+          <input id="ipa-file-input" type="file" accept=".ipa,application/octet-stream" class="hidden" />
+          <div class="dropzone-title">拖拽本地 .ipa 到此处（或点击选择）</div>
+          <div class="dropzone-sub">纯浏览器本地解析 Info.plist，自动填充应用名、Bundle ID、版本号与文件大小</div>
+        </div>
+        <div id="ipa-parse-status" class="notice notice-info hidden" style="margin-top:10px;"></div>
+
+        <!-- Step 2: Upload helper for GitHub Releases -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
+          <button id="btn-open-release-upload" class="btn btn-sm btn-soft" type="button">打开发布页上传 IPA 到本仓库 Releases</button>
+          <button id="btn-pick-repo-release" class="btn btn-sm" type="button">从本仓库 Releases 选取已上传 IPA</button>
+        </div>
+        <div id="repo-release-assets" class="hidden" style="margin-bottom:12px;"></div>
+
+        <div class="form-grid" style="padding:0;">
+          <label class="form-field full">
+            <span class="form-label">IPA 直链 URL (downloadURL) *</span>
+            <input id="cu-download-url" class="input input-mono" type="url" placeholder="https://github.com/.../releases/download/.../app.ipa 或 R2/网盘直链" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">应用名称 *</span>
+            <input id="cu-name" class="input" type="text" placeholder="App 名称" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">Bundle ID *</span>
+            <input id="cu-bundle-id" class="input input-mono" type="text" placeholder="com.example.app" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">版本号 (version) *</span>
+            <input id="cu-version" class="input input-mono" type="text" placeholder="1.0.0" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">构建号 (buildVersion)</span>
+            <input id="cu-build-version" class="input input-mono" type="text" placeholder="1" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">文件大小 (字节)</span>
+            <input id="cu-size" class="input input-mono" type="number" min="0" placeholder="留空构建时自动检测" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">最低 iOS 版本</span>
+            <input id="cu-min-os" class="input input-mono" type="text" placeholder="例如 16.0" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">开发者 / 备注</span>
+            <input id="cu-dev" class="input" type="text" placeholder="Custom" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">主题色 (Hex)</span>
+            <input id="cu-tint" class="input input-mono" type="text" placeholder="0A84FF" />
+          </label>
+          <label class="form-field full">
+            <span class="form-label">图标 URL (iconURL，可选)</span>
+            <input id="cu-icon" class="input input-mono" type="url" placeholder="https://..." />
+          </label>
+          <label class="form-field full">
+            <span class="form-label">简介 / 更新说明</span>
+            <textarea id="cu-desc" class="textarea" rows="2" placeholder="版本说明或功能简介"></textarea>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="modal-custom" type="button">取消</button>
+        <button id="btn-save-custom-item" class="btn btn-primary" type="button">确认加入配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GitHub Connection -->
+  <div id="modal-gh-auth" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-gh-auth-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="modal-gh-auth-title">连接 GitHub 仓库</h2>
+        <button class="btn btn-sm btn-icon" data-close-modal="modal-gh-auth" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="notice notice-info">
+          Token 仅保存在你当前浏览器的 <code>localStorage</code>，直接与 <code>api.github.com</code> 通信，不经过任何第三方服务器。
+        </div>
+        <div class="form-grid" style="padding:0;grid-template-columns:1fr;">
+          <label class="form-field">
+            <span class="form-label">仓库名 (owner/repo)</span>
+            <input id="auth-repo" class="input input-mono" type="text" placeholder="Kivisolipse/feather-repo" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">分支</span>
+            <input id="auth-branch" class="input input-mono" type="text" value="main" />
+          </label>
+          <label class="form-field">
+            <span class="form-label">
+              Fine-grained Personal Access Token
+              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">去生成 ↗</a>
+            </span>
+            <input id="auth-token" class="input input-mono" type="password" placeholder="github_pat_..." autocomplete="off" />
+            <span class="form-hint">仅需勾选本仓库的 <code>Contents: Read &amp; write</code> 与 <code>Actions: Read &amp; write</code></span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button id="btn-clear-auth" class="btn btn-danger btn-sm" type="button">清除连接</button>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" data-close-modal="modal-gh-auth" type="button">取消</button>
+          <button id="btn-save-auth" class="btn btn-primary" type="button">验证并连接</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: App Details & Versions -->
+  <div id="modal-app-detail" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="detail-title">应用详情</h2>
+        <button class="btn btn-sm btn-icon" data-close-modal="modal-app-detail" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="detail-body"></div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="modal-app-detail" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QR Code -->
+  <div id="modal-qr" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="qr-title">扫码导入 Feather</h2>
+        <button class="btn btn-sm btn-icon" data-close-modal="modal-qr" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="qr-wrap">
+          <div class="qr-frame" id="qr-svg-container"></div>
+          <div style="font-size:13px;color:var(--text-secondary);">
+            用 iPhone 相机扫码即可直接拉起 Feather 添加本源
+          </div>
+          <code class="source-url-code" id="qr-url-text" style="max-width:100%;word-break:break-all;white-space:normal;"></code>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-copy-feather-link" class="btn btn-soft" type="button">复制 Feather 快捷链接</button>
+        <button class="btn" data-close-modal="modal-qr" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Export JSON -->
+  <div id="modal-export" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="export-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="export-title">导出 config.json</h2>
+        <button class="btn btn-sm btn-icon" data-close-modal="modal-export" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 10px;color:var(--text-secondary);font-size:13px;">
+          你可以不配置 Token，直接复制或下载此文件替换仓库根目录的 <code>config.json</code>，提交后 GitHub Actions 将自动构建更新源。
+        </p>
+        <textarea id="export-json-text" class="textarea input-mono" rows="15" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-download-json" class="btn" type="button">下载 config.json</button>
+        <button id="btn-copy-json" class="btn btn-primary" type="button">复制全部</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

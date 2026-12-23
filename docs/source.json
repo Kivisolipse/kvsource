@@ -1,0 +1,188 @@
+{
+  "name": "Kivisolipse Feather 源",
+  "identifier": "com.kivisolipse.feather.source",
+  "subtitle": "自动更新的个人 iOS IPA 应用源",
+  "description": "自动追踪 GitHub Releases、精选第三方源及自传 IPA，兼容 Feather / AltStore / SideStore。",
+  "website": "https://kivisolipse.github.io/feather-repo/",
+  "tintColor": "0A84FF",
+  "featuredApps": [
+    "azki.moye.MeloX",
+    "com.amgiapp.AmgiApp",
+    "com.google.ios.youtube"
+  ],
+  "apps": [
+    {
+      "name": "MeloX",
+      "bundleIdentifier": "azki.moye.MeloX",
+      "developerName": "youshen2",
+      "subtitle": "原生 SwiftUI 第三方网易云音乐客户端",
+      "localizedDescription": "专为 iOS 和 macOS 原生开发的第三方网易云客户端，基于 SwiftUI 与 Liquid Glass 设计，参考 Apple Music 风格并提供特色功能。默认同步无 Watch 扩展的 iOS IPA 以避免个人签名 Watch Bundle ID 冲突。",
+      "iconURL": "https://raw.githubusercontent.com/youshen2/MeloX/main/MeloX/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "versions": [
+        {
+          "version": "2.0",
+          "date": "2026-12-12T07:52:42Z",
+          "localizedDescription": "[v1.6.1] ## English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information and the latest news.\n\n### Downloads\n\n- `MeloX-iOS-unsigned.ipa`: unsigned iOS package containing the Apple Watch app\n- `MeloX-iOS-no-watch-unsigned.ipa`: unsigned package for iPhone and iPad only\n\n### Installation\n\nSign the IPA you choose before installing it.\n\n### Build Information\n\n- Version: `v1.6.1`\n- Commit: `0b5ee73a9d0adfc4e35620059c90db033efa0460`\n- Build: `199`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目与最新动态。\n\n### 下载说明\n\n- `MeloX-iOS-unsigned.ipa`：包含 Apple Watch App 的 iOS 未签名安装包\n- `MeloX-iOS-no-watch-unsigned.ipa`：仅供 iPhone 和 iPad 使用的未签名安装包\n\n### 安装说明\n\n请选择所需的 IPA，签名后安装。\n\n### 版本信息\n\n- 版本：`v1.6.1`\n- Commit：`0b5ee73a9d0adfc4e35620059c90db033efa0460`\n- 构建编号：`199`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 增加了播放页悬浮窗歌词按钮的显示开关，隐藏后可将投送按钮从音量条右侧移到该位置\n- 增加了悬浮窗歌词背景不透明度设置，可将歌词背景调至透明，画中画窗口的实际底色取决于系统\n- 增加了歌曲和专辑的 🅴 标志，方便在搜索、曲目列表和播放页区分露骨内容版本\n- 修复了网易云音乐登录二维码失效的问题\n- 修复了歌曲播放结束或切歌后，听歌时长未正确上报到网易云音乐的问题\n- 修复了自上传且未匹配网易云曲库的网盘歌曲无法显示内嵌歌词的问题\n- 修复了大歌单随机播放容易重复开场的问题。网易云歌曲按云端顺序播放，起点会避开最近听过的歌曲，收藏歌曲页也可直接随机播放\n- 优化了 MelismaKit 歌词的排版和滚动效果，长按歌词可直接分享选中的句子（感谢 @kmgcc）\n- iOS 默认开启 MelismaKit 歌词渲染，保留已保存的开关设置\n\n## English\n\n- Added an option to hide the Floating Lyrics button in the player and move AirPlay from the volume slider to its place\n- Added a background opacity slider for floating lyrics. The lyrics background can be fully transparent, while the system controls the Picture in Picture window backdrop\n- Added an 🅴 badge to distinguish explicit songs and albums in search results, track lists and the player\n- Fixed invalid QR codes when signing in t...",
+          "downloadURL": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-no-watch-unsigned.ipa",
+          "size": 29975508,
+          "buildVersion": "9110601",
+          "minOSVersion": "26.0",
+          "sha256": "eb9dcc70948ccb0f457887b854d28cc397617991e26d65570e629303d26c4ef0"
+        },
+        {
+          "version": "2.0",
+          "date": "2026-12-05T12:37:23Z",
+          "localizedDescription": "[v1.6.0] ## English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information and the latest news.\n\n### Downloads\n\n- `MeloX-iOS-unsigned.ipa`: unsigned iOS package containing the Apple Watch app\n- `MeloX-iOS-no-watch-unsigned.ipa`: unsigned package for iPhone and iPad only\n\n### Installation\n\nSign the IPA you choose before installing it.\n\n### Build Information\n\n- Version: `v1.6.0`\n- Commit: `8dc1142308582a4e26e11598bd0d26e6418365a9`\n- Build: `188`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目与最新动态。\n\n### 下载说明\n\n- `MeloX-iOS-unsigned.ipa`：包含 Apple Watch App 的 iOS 未签名安装包\n- `MeloX-iOS-no-watch-unsigned.ipa`：仅供 iPhone 和 iPad 使用的未签名安装包\n\n### 安装说明\n\n请选择所需的 IPA，签名后安装。\n\n### 版本信息\n\n- 版本：`v1.6.0`\n- Commit：`8dc1142308582a4e26e11598bd0d26e6418365a9`\n- 构建编号：`188`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 增加了仅含 iPhone 和 iPad 应用的 IPA，可在 CI 构建和 GitHub Release 中与含 Apple Watch 应用的版本按需选择\n- 增加了网易云音乐扫码和短信验证码登录，可切换到官方网页继续登录\n- 增加了独立的音乐插件源设置，支持 QQ 音乐扫码登录和插件提供的网页登录，搜索与播放可沿用已登录的账号\n- 增加了首页、音乐库和底部标签栏的独立显示开关与排序，同一页面可在多处显示，首页的推荐也可隐藏或移动\n- 增加了歌单、排行榜和专辑曲目列表的封面展示，封面与序号并排显示，可在通用设置中关闭\n- 增加了锁屏全屏封面，可在系统播放设置中开启。支持网易云动态封面，没有动态素材时显示静态封面（感谢 @Hurt-In-Dream）\n- 增加了锁屏和控制中心的歌曲收藏按钮，可收藏或取消收藏当前播放的网易云歌曲\n- 增加了播放器内的 AirPlay 输出选择，连接 AirPlay 设备时歌词会按系统报告的输出延迟自动对齐\n- 增加了对第三方开源歌词库 MelismaKit 的支持，可在歌词外观设置中启用。支持逐字高亮、暂停时查看歌词，以及点按跳转时的逐行跟随动画。开启歌词模糊时，自动换行会同时虚化上一句的原文和翻译\n- 增加了播放器外观中的背景渲染画质选项，可在自动、高、标准和低之间选择以平衡观感与续航\n- 修复了 iPad 播放器歌词栏边缘裁掉间奏圆点和逐字高亮的问题\n- 修复了 iPad 常规宽度下从侧栏或顶部标签打开搜索时页面空白的问题\n- 修复了 iPad 底部迷你播放器在旋转屏幕或调整窗口大小时，歌曲可能从头播放的问题\n- 修复了私人漫游只播放首批歌曲的问题。播放到队尾或向下浏览队列时会继续获取推荐\n- 修复了点击音乐插件源的信息按钮后，详情页可能立即关闭的问题\n- 修复了 QQ 音乐插件搜索提示 UNAVAILABLE 的问题。主搜索不可用时，会显示 QQ 音乐搜索建议中的匹配歌曲\n-...",
+          "downloadURL": "https://github.com/youshen2/MeloX/releases/download/v1.6.0/MeloX-iOS-no-watch-unsigned.ipa",
+          "size": 29832862,
+          "buildVersion": "9110600",
+          "minOSVersion": "26.0",
+          "sha256": "cb554b1d13b1c0b34eefb7db00e0ddea47e56a8e1e090224c16391dd92e296ac"
+        }
+      ],
+      "tintColor": "E63946",
+      "category": "entertainment",
+      "version": "2.0",
+      "versionDate": "2026-12-12T07:52:42Z",
+      "versionDescription": "[v1.6.1] ## English\n\nThis MeloX iOS + Apple Watch release was built automatically by GitHub Actions.\n\n### MeloX Website\n\nVisit the [MeloX website](https://melox.luoxe.cn/) for project information and the latest news.\n\n### Downloads\n\n- `MeloX-iOS-unsigned.ipa`: unsigned iOS package containing the Apple Watch app\n- `MeloX-iOS-no-watch-unsigned.ipa`: unsigned package for iPhone and iPad only\n\n### Installation\n\nSign the IPA you choose before installing it.\n\n### Build Information\n\n- Version: `v1.6.1`\n- Commit: `0b5ee73a9d0adfc4e35620059c90db033efa0460`\n- Build: `199`\n\n## 简体中文\n\n这是由 GitHub Actions 自动构建的 MeloX iOS + Apple Watch 发行版本。\n\n### MeloX 官网\n\n访问 [MeloX 官网](https://melox.luoxe.cn/) 了解项目与最新动态。\n\n### 下载说明\n\n- `MeloX-iOS-unsigned.ipa`：包含 Apple Watch App 的 iOS 未签名安装包\n- `MeloX-iOS-no-watch-unsigned.ipa`：仅供 iPhone 和 iPad 使用的未签名安装包\n\n### 安装说明\n\n请选择所需的 IPA，签名后安装。\n\n### 版本信息\n\n- 版本：`v1.6.1`\n- Commit：`0b5ee73a9d0adfc4e35620059c90db033efa0460`\n- 构建编号：`199`\n\n## What's New / 更新内容\n\n## 简体中文\n\n- 增加了播放页悬浮窗歌词按钮的显示开关，隐藏后可将投送按钮从音量条右侧移到该位置\n- 增加了悬浮窗歌词背景不透明度设置，可将歌词背景调至透明，画中画窗口的实际底色取决于系统\n- 增加了歌曲和专辑的 🅴 标志，方便在搜索、曲目列表和播放页区分露骨内容版本\n- 修复了网易云音乐登录二维码失效的问题\n- 修复了歌曲播放结束或切歌后，听歌时长未正确上报到网易云音乐的问题\n- 修复了自上传且未匹配网易云曲库的网盘歌曲无法显示内嵌歌词的问题\n- 修复了大歌单随机播放容易重复开场的问题。网易云歌曲按云端顺序播放，起点会避开最近听过的歌曲，收藏歌曲页也可直接随机播放\n- 优化了 MelismaKit 歌词的排版和滚动效果，长按歌词可直接分享选中的句子（感谢 @kmgcc）\n- iOS 默认开启 MelismaKit 歌词渲染，保留已保存的开关设置\n\n## English\n\n- Added an option to hide the Floating Lyrics button in the player and move AirPlay from the volume slider to its place\n- Added a background opacity slider for floating lyrics. The lyrics background can be fully transparent, while the system controls the Picture in Picture window backdrop\n- Added an 🅴 badge to distinguish explicit songs and albums in search results, track lists and the player\n- Fixed invalid QR codes when signing in t...",
+      "downloadURL": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-no-watch-unsigned.ipa",
+      "size": 29975508
+    },
+    {
+      "name": "Amgi",
+      "bundleIdentifier": "com.amgiapp.AmgiApp",
+      "developerName": "antigluten",
+      "subtitle": "开源原生 iOS Anki 闪卡客户端",
+      "localizedDescription": "开源、离线优先的 Anki 兼容 iOS 闪卡客户端，底层通过 C FFI 封装官方 Anki Rust 引擎，原生支持 FSRS 调度算法、EPUB 阅读查词、图片遮挡与自建同步服务器。",
+      "iconURL": "https://raw.githubusercontent.com/antigluten/amgi/main/AmgiApp/Resources/Assets.xcassets/Celadon.appiconset/AppIcon-1024.png",
+      "versions": [
+        {
+          "version": "0.3.0",
+          "date": "2026-11-06T01:22:41Z",
+          "localizedDescription": "Amgi 0.3.0\n\nA fixes release with one new feature. Sync now finishes its media work after a\nmerge, card audio and text-to-speech behave, and the stats charts fit their\nlabels. You can also pick the app icon.\n\nRequires iOS 18 or later. The watchOS companion requires watchOS 11.\n\n## Highlights\n\n**App icon picker.** Settings → Appearance → App Icon offers five alternate\nicons. Dojang is the new default icon. The hand-lettered icon moves to the\npicker.\n\n## Fixes\n\n**Sync**\n- After a merge, media sync waits to finish, the same as after a full sync.\n- The merge flow no longer starts a media sync on its intermediate download.\n- After a full sync, Amgi fetches the media version when it is unknown.\n\n**Review and audio**\n- Text-to-speech reads the rendered text, not the HTML markup. Block tags\n  become spaces and entities are decoded.\n- Tap a speaking TTS button to stop it.\n- Replay includes native TTS, in order, and the audio state stays consistent.\n- Card audio stops when you leave the card.\n\n**Decks**\n- Sub-minute learning steps are kept, and steps show in their largest whole\n  unit, the same as desktop.\n- Swipe-to-delete keeps the deck row until you confirm the delete.\n\n**Stats**\n- Chart x-axis labels no longer collide.\n- Chart heights are capped at large text sizes, and the forecast footer\n  reflows to fit.\n\n**Reader**\n- Dictionary lookups ignore results from lookups you have already replaced.\n\n**Widgets**\n- The widget keeps the saved deck when there is no snapshot yet, and it shows\n  only real decks plus All Decks.\n\n**Engine**\n- Out-of-range values in engine requests are clamped instead of crashing the app.\n- Rendering a card that is not saved yet uses a valid template.\n\n**Full Changelog**: https://github.com/antigluten/amgi/compare/v0.2.0...v0.3.0\n\n\n---\n\nUnsigned iOS IPA...",
+          "downloadURL": "https://github.com/antigluten/amgi/releases/download/v0.3.0/AmgiApp-unsigned.ipa",
+          "size": 39858824,
+          "buildVersion": "8",
+          "minOSVersion": "18.0",
+          "sha256": "2fe0370b37059e616a8bc1ccd4fdcaf702bf972e34b23405a4181717298ead36"
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-09-19T00:56:38Z",
+          "localizedDescription": "Amgi 0.2.0\n\nTwo things that were quietly broken got fixed: media sync now waits for the\nengine to report completion instead of firing and forgetting, and collection\nmaintenance is addressed through the service the FFI actually dispatches. The\nrest is reach and polish — Shortcuts and Siri actions, a streak card, duplicate\ndetection in the browser, decks as a grid, keyboard control in the reviewer, and\na Human Interface Guidelines pass over the deck, settings and review screens.\n\nRequires iOS 18 or later. The watchOS companion requires watchOS 11.\n\n## Highlights\n\n**Shortcuts and Siri.** Study a deck, sync the collection, or ask how many cards\nare due — from the Shortcuts app, Spotlight, or by voice.\n\n**Media sync tells the truth.** It polls the engine to completion instead of\nfiring and forgetting, and shows the engine's own progress text. The protobuf\nprogress fields are localized display lines with no numbers in them, so the old\ncode parsed nil out of every one and showed \"Syncing media 0/0\" for an entire\ndownload. (PR #27, thanks to @myaumura)\n\n**Duplicate notes.** Find notes that share a first field — the question Anki's\n`dupe:` operator does not answer, since it only tells you who else has *this*\nvalue. Unused tags can now be cleared from the tag manager too.\n\n**A streak worth watching.** The Stats dashboard opens with your current streak\nmeasured against the same point last month, and every chart now carries a\nVoiceOver summary instead of being an unlabelled image.\n\n**Decks as a grid.** The library lists decks as rows or as a grid, with a\ntoolbar rebuilt around Sync, New Deck and a More menu rather than four\nunlabelled icons.\n\n**Keyboard control.** Rate, reveal and undo from a hardware keyboard, with the\ntyped-answer field surviving the reveal.\n\n**A guided first...",
+          "downloadURL": "https://github.com/antigluten/amgi/releases/download/v0.2.0/AmgiApp-unsigned.ipa",
+          "size": 30673974,
+          "buildVersion": "7",
+          "minOSVersion": "18.0",
+          "sha256": "95ece534caaa34319d607e567c3d3674026301c299e4e904b9241fdef24fc51d"
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-09-02T11:44:48Z",
+          "localizedDescription": "Amgi 0.1.0\n\nThe engine moves to Anki 26.05 (from 25.09.2), and Amgi switches to\n`0.MINOR.PATCH` versions. Most of this release is a correctness and speed pass:\nblocking engine calls left the main thread, reviews and edits stopped getting\nlost without an error, and startup can recover from a failure.\n\nRequires iOS 18 or later. The watchOS companion requires watchOS 11.\n\n## Highlights\n\n**Anki 26.05 engine.** The bundled Rust engine is now upstream Anki 26.05.\n\n**Suspend and bury.** Suspend or bury a card from one menu in the reviewer. The\nmenu also shows the card's flag.\n\n**Go past today's limit.** A deck can take more new or review cards than its\ndaily limit allows.\n\n**Switch profiles without a relaunch.** Profile switching happens in the app,\nand each profile keeps its own sync login in the keychain.\n\n**Widgets forecast the day.** Widgets show due counts from a precomputed\nforecast that follows Anki's day boundary, and refresh after a sync.\n\n**Liquid Glass on iOS 26.** Floating controls use the new system material.\n\n**Browse from the library.** The library toolbar now opens Browse.\n\n## Fixes\n\n**Data you could lose**\n- Reviews, edits and study data are no longer dropped without an error.\n- Startup recovers from a failure, and backups are no longer lost.\n- Removing notes calls the correct engine method.\n\n**Speed**\n- Engine calls, card rendering, images and snapshots run off the main thread.\n- The next card is prefetched, and the 450 ms pause after an answer is gone.\n- Browse, Stats, the heatmap and the deck list do less work per redraw.\n\n**Review**\n- A failed start shows an error instead of a congratulations screen.\n- A loading state shows before the first card arrives.\n\n**Sync**\n- The sync sheet shows real idle and syncing states.\n- Sign-out during a sync no longer le...",
+          "downloadURL": "https://github.com/antigluten/amgi/releases/download/v0.1.0/AmgiApp-unsigned.ipa",
+          "size": 29862010,
+          "buildVersion": "6",
+          "minOSVersion": "18.0",
+          "sha256": "497992e701baf24ba2ac18c318e353b162061d0af0e2f2cb2cdc5e67aaca89d7"
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-07-26T11:56:03Z",
+          "localizedDescription": "[v0.0.5] Amgi 0.0.5\n\nThe Apple Watch app arrives, and the reviewer can draw simple cards natively\ninstead of in a web view. This release also contains the 0.0.4 work, which was\nnever published on its own: the Reader tab, multiple profiles and per-deck\nstudy options.\n\nRequires iOS 18 or later. The watchOS companion requires watchOS 11.\n\n## Highlights\n\n**Apple Watch app.** Review decks, see stats and sign in to sync from the watch.\n\n**Native card renderer.** Simple cards render as native views, with a native\ntyped-answer field and audio player. Settings → Card Rendering chooses the mode,\nand you can override it per template.\n\n**Reader tab.** Read books chapter by chapter, with Yomitan-compatible offline\ndictionary lookups, lookup history and dictionary audio. Make a note from a\nlookup in one step. Choose fonts (Korean first), vertical writing and themes.\n\n**Multiple profiles.** Each profile has its own Anki collection and sync\nsettings. An existing collection moves into the first profile at first launch.\n\n**Per-deck study options.** Edit FSRS weights with the optimizer and simulator,\nmanage presets, and set Easy Days, bury rules and the answer timer.\n\n**Minimal theme.** A fourth built-in theme, and the new default.\n\n**Browse.** Select several notes and add or remove tags in one step.\n\n## Fixes\n\n- The deck list and deck detail update after you add a note, review or change\n  deck options.\n- The answer reveal cross-dissolves instead of a 3D flip.\n- The deck detail tile shows the deck's own name, not its full path.\n\n**Full Changelog**: https://github.com/antigluten/amgi/compare/v0.0.3...v0.0.5\n\n---\n\nUnsigned iOS IPA build. Sign locally with [AltStore](https://altstore.io/) or [Sideloadly](https://sideloadly.io/) using your own Apple ID.\n\n### Install\n\n1. Download `AmgiApp-unsigned.i...",
+          "downloadURL": "https://github.com/antigluten/amgi/releases/download/v0.0.5/AmgiApp-unsigned.ipa",
+          "size": 28277117,
+          "buildVersion": "1",
+          "minOSVersion": "18.0",
+          "sha256": "66cdc5a05f84f1923f5ab1ded058bb61905001cb901ef168673889b2690d4711"
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-04-29T13:16:04Z",
+          "localizedDescription": "[v0.0.3] Amgi 0.0.3\n\nThemes, image occlusion, a Settings tab and a card template editor. This is\nalso the first release that CI builds and attaches as an unsigned IPA.\n\nRequires iOS 18 or later.\n\n## Highlights\n\n**Themes.** Vivid and Muted palettes in light, dark or system appearance. The\napp and the home-screen widgets share the choice.\n\n**Image occlusion.** Create and edit image-occlusion notes with rectangle,\nellipse, polygon and text masks. Review matches upstream Anki.\n\n**Settings tab.** Appearance, Sync, Editing, Maintenance and About in one place.\n\n**Card template editor.** Edit the front, back and styling, with a live preview\nfrom the Rust render engine.\n\n**Stats.** A retrievability histogram, a faster year-long heatmap, and two-axis\ntooltips for Future Due and Reviews.\n\n**Browse.** Manage tags, edit fields with audio playback and HTML preview, and\nrebuild or empty filtered decks.\n\n**Maintenance.** Empty Cards and Media Check reports.\n\nMajor fork contribution by [DreamAfar](https://github.com/DreamAfar). See\n`CONTRIBUTORS.md`.\n\n**Full Changelog**: https://github.com/antigluten/amgi/compare/v0.0.2...v0.0.3\n\n---\n\nUnsigned iOS IPA build. Sign locally with [AltStore](https://altstore.io/) or [Sideloadly](https://sideloadly.io/) using your own Apple ID.\n\n### Install\n\n1. Download `AmgiApp-unsigned.ipa` from this release.\n2. Open AltStore or Sideloadly on your computer.\n3. Drag the IPA into the tool and sign with your Apple ID.\n4. Install on your device.\n\nFree Apple IDs: install lasts 7 days. Paid Apple Developer Program: 1 year.\n\n### Verify\n\n```\nshasum -a 256 AmgiApp-unsigned.ipa\n```\n\nExpected SHA256: `35f82364265416b8288c2cde25c83ad484c59ec9cef3fd8d4e855ea7b6a8f488`\n\n### License\n\nAmgi is licensed under [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html).\nIt includes the...",
+          "downloadURL": "https://github.com/antigluten/amgi/releases/download/v0.0.3/AmgiApp-unsigned.ipa",
+          "size": 10889780,
+          "buildVersion": "1",
+          "minOSVersion": "18.0",
+          "sha256": "35f82364265416b8288c2cde25c83ad484c59ec9cef3fd8d4e855ea7b6a8f488"
+        }
+      ],
+      "tintColor": "2A9D8F",
+      "category": "utilities",
+      "version": "0.3.0",
+      "versionDate": "2026-11-06T01:22:41Z",
+      "versionDescription": "Amgi 0.3.0\n\nA fixes release with one new feature. Sync now finishes its media work after a\nmerge, card audio and text-to-speech behave, and the stats charts fit their\nlabels. You can also pick the app icon.\n\nRequires iOS 18 or later. The watchOS companion requires watchOS 11.\n\n## Highlights\n\n**App icon picker.** Settings → Appearance → App Icon offers five alternate\nicons. Dojang is the new default icon. The hand-lettered icon moves to the\npicker.\n\n## Fixes\n\n**Sync**\n- After a merge, media sync waits to finish, the same as after a full sync.\n- The merge flow no longer starts a media sync on its intermediate download.\n- After a full sync, Amgi fetches the media version when it is unknown.\n\n**Review and audio**\n- Text-to-speech reads the rendered text, not the HTML markup. Block tags\n  become spaces and entities are decoded.\n- Tap a speaking TTS button to stop it.\n- Replay includes native TTS, in order, and the audio state stays consistent.\n- Card audio stops when you leave the card.\n\n**Decks**\n- Sub-minute learning steps are kept, and steps show in their largest whole\n  unit, the same as desktop.\n- Swipe-to-delete keeps the deck row until you confirm the delete.\n\n**Stats**\n- Chart x-axis labels no longer collide.\n- Chart heights are capped at large text sizes, and the forecast footer\n  reflows to fit.\n\n**Reader**\n- Dictionary lookups ignore results from lookups you have already replaced.\n\n**Widgets**\n- The widget keeps the saved deck when there is no snapshot yet, and it shows\n  only real decks plus All Decks.\n\n**Engine**\n- Out-of-range values in engine requests are clamped instead of crashing the app.\n- Rendering a card that is not saved yet uses a valid template.\n\n**Full Changelog**: https://github.com/antigluten/amgi/compare/v0.2.0...v0.3.0\n\n\n---\n\nUnsigned iOS IPA...",
+      "downloadURL": "https://github.com/antigluten/amgi/releases/download/v0.3.0/AmgiApp-unsigned.ipa",
+      "size": 39858824
+    },
+    {
+      "name": "YTKACE",
+      "bundleIdentifier": "com.google.ios.youtube",
+      "developerName": "itzzace",
+      "subtitle": "开源 YouTube 增强版（去广告 / 下载 / 后台播放）",
+      "localizedDescription": "免费开源的 iOS YouTube 增强与下载客户端，内置 SponsorBlock、后台播放、画中画、视频下载及界面定制（含 Liquid Glass 风格）。默认匹配 iOS 17+ 版本，若需 iOS 16 版本可在网页 GUI 中将正则改为 iOS16。",
+      "iconURL": "https://raw.githubusercontent.com/itzzace/ytkace/main/SafariExtension/Resources/images/icon-512.png",
+      "versions": [
+        {
+          "version": "21.51.1",
+          "date": "2026-12-22T18:51:28Z",
+          "localizedDescription": "[v1.3.1] What's new:\n• PiP captions now use your caption style from iOS Settings > Accessibility > Subtitles & Captioning (color, font, size, background, drop shadow)\n\nFixed:\n• Crash opening menus with Glass Menus\n• Tab bar staying on screen in fullscreen and on the watch page\n• Tab bar sinking lower or jumping up the screen\n• Highlighted tab jumping to another tab on launch\n• Glass tab bar too wide on iPad\n• Added tabs showing white icons in light mode with Hide Tab Labels\n• Tab bar settings missing from settings search\n• Loop not turning off from YouTube's own Loop switch, and the ⋯ menu showing Loop as On after turning it off\n• Glass Menus: white box flashing before the menu, the Quality and More menus opening slowly, value text colors in light mode, Captions not grayed out when a video has none, and the Lock screen row's font\n• Glass Menus in Hebrew and Arabic: values cut off, text on the wrong side, chevrons pointing the wrong way, the fullscreen menu on iPhone laid out left to right, and icons on the wrong side when YouTube shows the app left to right\n• Channel page ⋯ menu hiding the search and ⋯ buttons when it closes\n• iPhone Duo: the overflow tabs menu, YouTube's side column, and the system Duo tab bar\n\nYouTube 21.51.1 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.3.1_YouTube_21.51.1.ipa` for iOS 17 and newer\n• `YTKACE_1.3.1_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_21.51.1.ipa",
+          "size": 146940564,
+          "buildVersion": "21.51.1",
+          "minOSVersion": "17.0",
+          "sha256": "a8a282cec9a94c4c74ee213891549af2dde6fc5a9217078923124715ac16cf06"
+        },
+        {
+          "version": "21.51.1",
+          "date": "2026-12-21T20:15:04Z",
+          "localizedDescription": "[v1.3.0] by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.51.1\n• Captions in PiP\n• Rename player buttons: tap a button in the button editor, including YouTube's own ⋯ items and Loop's \"On\"\n• Swipe to the next Short with comments open (Close Comments or Keep Comments)\n• Experiments page: turn YouTube's test features on or off, with search and topic filters\n• Remove Members-Only Videos\n• Remove Upcoming Streams\n• Remove Channel List on Subscriptions\n• Remove Join Button\n• Remove the ⓘ, sort and community buttons at the top of comments\n• Keep Previews Muted\n• Keep Tab Bar Visible\n• Disable Hints\n• Open Copied Link\n• Mute, Share and Copy Link player buttons\n• Original Audio: play the video's own language instead of an AI dub\n• Lock Hold Speed and Turn Off Hold to Speed Up\n• Turn Off Chapter Snapping\n• Time Left and 24-Hour End Time\n• Remove Fullscreen Title\n• Pinch zoom can be turned off\n• Queue: Only Add Queued Videos and Remove Watched from Queue\n• Shorts: remove the Shorts menu, ✦, Mute, More, channel, Subscribe, video title, links, progress bar, comment box and top bar\n• Shorts settings reorganized into Top Bar, Side Buttons, Video Info and When Paused\n• SponsorBlock: Mute segments, Duration Without Segments, Full Video Label, and see or replace your User ID\n• New tab choices: Movies, Courses, Playables and Charts\n• iPhone Duo Laptop OLED Black\n• Hide Premium Promos now also hides Get Premium on the You page and the Premium shelf on Home\n• Remove Mixes, Remove Posts and Remove Horizontal Shelves catch more, including news shelves\n• Loop now uses YouTube's own repeat, so videos play to the very end\n• Round account photos and faster gear submenus in Glass Menus\n\nFixed:\n• Feed jumping when ads were removed\n• Loop stopping after a while\n• Blank You tab after renaming it\n• Qualit...",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.3.0/YTKACE_1.3.0_YouTube_21.51.1.ipa",
+          "size": 146933347,
+          "buildVersion": "21.51.1",
+          "minOSVersion": "17.0",
+          "sha256": "064272d041311f8c13a121dd0aeb674176642dc7207cbe826044bded28018375"
+        },
+        {
+          "version": "21.50.4",
+          "date": "2026-12-13T21:15:42Z",
+          "localizedDescription": "[v1.2.2] by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.50.4\n• Pause and resume downloads\n• Added YTKACE Compact tab bar (about the size of YouTube's)\n• Added Portrait Fullscreen\n• Added Still Frame Thumbnails\n• Shorts speed up to 5x, plus a Shorts speed button\n• Added Low Contrast\n• Added update alerts\n• Added app icon picker\n• Added 120 Hz\n• Added Quick Setup on first launch\n• Added Fullscreen When Unfolded and Avoid Camera Hole for the iPhone Duo\n• Casting finds TVs on sideloaded installs\n\nFixed:\n• Hide Voice Search not hiding the mic\n• Hold Search to Open Link doing nothing\n• OLED action sheets not going black\n• Renaming the Library tab not sticking\n• Feed posts removing the whole section instead of just the post\n• Custom tabs vanishing on the Shorts tab bar\n• Disable HDR in LiveContainer\n• Crash on video start with Classic Quality Menu\n• Direct download audio quality and untitled playlist downloads\n• Downloads stopping at the length of the playing video\n• Play Shorts Once not working on its own\n• TV stream playback\n\nYouTube 21.50.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.2_YouTube_21.50.4.ipa` for iOS 17 and newer\n• `YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_21.50.4.ipa",
+          "size": 146182910,
+          "buildVersion": "21.50.4",
+          "minOSVersion": "17.0",
+          "sha256": "6f12f3fe82c502b6b31543a9ab62ecf1de3fdb6d5a92f224a0d9b4ba3631345b"
+        },
+        {
+          "version": "21.49.5",
+          "date": "2026-12-07T17:57:10Z",
+          "localizedDescription": "[v1.2.1] by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.49.5\n• Downloads player now has a queue with shuffle, repeat and autoplay, and YouTube-style controls\n• Added Classic Font (turns off YouTube's new title font)\n• Added Remove Comment GIFs\n• Added YouTube Volume Boost gesture to boost the player's volume past 100%\n• Added PiP Only With Button\n• Added Remove Ask\n• Added Remove Lens\n• Ukrainian translation\n\nFixed:\n• Dynamic Island showing Now Playing while the app is open with Background Audio on\n• Menu icons and text not lining up\n• Profile picture not showing in the iPhone Duo tab bar\n• TV client downloads failing on newer YouTube players\n• Tab bar freezing after swiping out of a Short\n• Hidden Save button coming back when a Short is paused\n• Download spacing and Ask overlapping other buttons\n• Thanks not hiding and Ask not moving into ⋯\n• iPad fullscreen bar cutting off buttons\n• ⋯ rows in right-to-left languages\n• Missing Shorts and post markers\n• Shorts download button landing on Like and ⋯ moving down after switching tabs\n\nYouTube 21.49.5 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.1_YouTube_21.49.5.ipa` for iOS 17 and newer\n• `YTKACE_1.2.1_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.1/YTKACE_1.2.1_YouTube_21.49.5.ipa",
+          "size": 145153499,
+          "buildVersion": "21.49.5",
+          "minOSVersion": "17.0",
+          "sha256": "4a4780ccd61bb62f857a43b4faf21b47854027b61026aea4ef52bd345c4b6453"
+        },
+        {
+          "version": "21.47.6",
+          "date": "2026-12-02T17:35:52Z",
+          "localizedDescription": "[v1.2.0] by @itzzace0\n\nWhat's new:\n• Fullscreen bar editor: reorder buttons and move them into or out of ⋯, with Quality and Speed showing their current values\n• Report, Remix and Thanks can be hidden from the fullscreen ⋯ menu\n• Added Fix AirPlay on Roku\n• Added Disable Ambient Mode\n• Added Stop Feed Previews\n• Added Show End Time\n• Added Hide Tab Dots\n• Added Hide Voice Search\n• Added Disable Lock Screen Scrubbing\n• Added Keep Posts on Channels\n• Added Hold Search to Open Link (hold the search button to open a copied YouTube link)\n• Added a Whole Video Limit for Swipe Range\n• Added Auto Fullscreen Only When Open for the iPhone Duo\n• Reworked the iPhone Duo Laptop Layout\n• Backups can now be settings only\n• Messages and Search can now be hidden in the Shorts top bar too\n\nFixed:\n• Home feed jumping back to the top with Normal Home Layout\n• Tab bar stuck on Home after swiping out of a Short\n• Remove Suggested Videos hiding the whole watch page\n• Remove Comments leaving an empty gap\n• Settings gear missing in some languages\n• Liquid Glass tab bar turning white and shrinking on Shorts opened outside the Shorts tab\n• Dislikes missing next to likes on newer videos\n• Short descriptions showing another video's dislike count\n• Lock screen skip buttons showing while playing downloads\n\nYouTube 21.47.6 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.0_YouTube_21.47.6.ipa` for iOS 17 and newer\n• `YTKACE_1.2.0_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.0/YTKACE_1.2.0_YouTube_21.47.6.ipa",
+          "size": 143520669,
+          "buildVersion": "21.47.6",
+          "minOSVersion": "17.0",
+          "sha256": "73e6de5a8066cc1b4171e754dfb4cefb8e8b10bf554171943c45e820ae97a75d"
+        }
+      ],
+      "tintColor": "FF0000",
+      "category": "entertainment",
+      "version": "21.51.1",
+      "versionDate": "2026-12-22T18:51:28Z",
+      "versionDescription": "[v1.3.1] What's new:\n• PiP captions now use your caption style from iOS Settings > Accessibility > Subtitles & Captioning (color, font, size, background, drop shadow)\n\nFixed:\n• Crash opening menus with Glass Menus\n• Tab bar staying on screen in fullscreen and on the watch page\n• Tab bar sinking lower or jumping up the screen\n• Highlighted tab jumping to another tab on launch\n• Glass tab bar too wide on iPad\n• Added tabs showing white icons in light mode with Hide Tab Labels\n• Tab bar settings missing from settings search\n• Loop not turning off from YouTube's own Loop switch, and the ⋯ menu showing Loop as On after turning it off\n• Glass Menus: white box flashing before the menu, the Quality and More menus opening slowly, value text colors in light mode, Captions not grayed out when a video has none, and the Lock screen row's font\n• Glass Menus in Hebrew and Arabic: values cut off, text on the wrong side, chevrons pointing the wrong way, the fullscreen menu on iPhone laid out left to right, and icons on the wrong side when YouTube shows the app left to right\n• Channel page ⋯ menu hiding the search and ⋯ buttons when it closes\n• iPhone Duo: the overflow tabs menu, YouTube's side column, and the system Duo tab bar\n\nYouTube 21.51.1 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.3.1_YouTube_21.51.1.ipa` for iOS 17 and newer\n• `YTKACE_1.3.1_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+      "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_21.51.1.ipa",
+      "size": 146940564
+    }
+  ],
+  "news": [],
+  "sourceURL": "https://kivisolipse.github.io/feather-repo/source.json"
+}

@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-23T18:11:51Z",
+  "appCount": 3,
+  "origins": {
+    "azki.moye.MeloX": {
+      "origin": "github",
+      "repo": "youshen2/MeloX",
+      "assetRegex": "MeloX-iOS-no-watch-unsigned\\.ipa$",
+      "repoUrl": "https://github.com/youshen2/MeloX"
+    },
+    "com.amgiapp.AmgiApp": {
+      "origin": "github",
+      "repo": "antigluten/amgi",
+      "assetRegex": "AmgiApp.*\\.ipa$",
+      "repoUrl": "https://github.com/antigluten/amgi"
+    },
+    "com.google.ios.youtube": {
+      "origin": "github",
+      "repo": "itzzace/ytkace",
+      "assetRegex": "YTKACE_.*_YouTube_(?!iOS16).*\\.ipa$",
+      "repoUrl": "https://github.com/itzzace/ytkace"
+    }
+  },
+  "warnings": []
+}
