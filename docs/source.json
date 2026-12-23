@@ -9,7 +9,8 @@
   "featuredApps": [
     "azki.moye.MeloX",
     "com.amgiapp.AmgiApp",
-    "com.google.ios.youtube"
+    "com.google.ios.youtube",
+    "com.zhiliaoapp.musically"
   ],
   "apps": [
     {
@@ -227,6 +228,108 @@
       "versionDescription": "[v1.3.1]\nWhat's new:\n• PiP captions now use your caption style from iOS Settings > Accessibility > Subtitles & Captioning (color, font, size, background, drop shadow)\n\nFixed:\n• Crash opening menus with Glass Menus\n• Tab bar staying on screen in fullscreen and on the watch page\n• Tab bar sinking lower or jumping up the screen\n• Highlighted tab jumping to another tab on launch\n• Glass tab bar too wide on iPad\n• Added tabs showing white icons in light mode with Hide Tab Labels\n• Tab bar settings missing from settings search\n• Loop not turning off from YouTube's own Loop switch, and the ⋯ menu showing Loop as On after turning it off\n• Glass Menus: white box flashing before the menu, the Quality and More menus opening slowly, value text colors in light mode, Captions not grayed out when a video has none, and the Lock screen row's font\n• Glass Menus in Hebrew and Arabic: values cut off, text on the wrong side, chevrons pointing the wrong way, the fullscreen menu on iPhone laid out left to right, and icons on the wrong side when YouTube shows the app left to right\n• Channel page ⋯ menu hiding the search and ⋯ buttons when it closes\n• iPhone Duo: the overflow tabs menu, YouTube's side column, and the system Duo tab bar\n\nYouTube 21.51.1 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.3.1_YouTube_21.51.1.ipa` for iOS 17 and newer\n• `YTKACE_1.3.1_YouTube_iOS16_21.33.6.ipa` for iOS 16",
       "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_21.51.1.ipa",
       "size": 146940564
+    },
+    {
+      "name": "RXTikTok",
+      "bundleIdentifier": "com.zhiliaoapp.musically",
+      "developerName": "raulsaeed",
+      "subtitle": "开源增强版 TikTok（去广告 / 无水印下载 / 切区 / 隐藏元素）",
+      "localizedDescription": "功能丰富的 iOS TikTok 增强客户端（RXTikTok），支持无水印视频与动态下载、去广告、自由切换地区、自定义 Feed 过滤规则、后台画中画与倍速、自定义界面与 Liquid Glass 风格。",
+      "iconURL": "https://kivisolipse.github.io/kvsource/icons/com.zhiliaoapp.musically.png",
+      "category": "social",
+      "versions": [
+        {
+          "version": "48.0.0",
+          "date": "2026-12-02T09:39:42Z",
+          "localizedDescription": "[2.1.1]\n# RXTikTok v2.1.1 RELEASE\n\n## ADDED\n\n- **Auto Story Downloads** — Auto-save watched or loaded stories locally.\n- **Story Browsing & Export** — Browse by creator in grid/list view, filter/delete, and save photo stories & videos with sound.\n- **Story Player & Save Queue** — Pinch/double-tap zoom, top-bar actions, inbox shortcut, and automatic/manual retry queue.\n- **Custom Rules** — Hide feed videos matching all/any conditions (likes, views, age, country, caption, sound, etc.), excluding DMs, stories, and your own profile.\n- **Feed Layout** — Immediately hide Likes, Comments, Share, Favorites, Avatar, Music, Username, Caption, Audio Title, Tako, and top bar items.\n- **Remove Feed Tabs** — Hide top feed tabs from the bar and swipe order (For you, Following, Explore, Shop, etc...).\n- **Liquid Glass (iOS 26)** — Glass styling for the Tab Bar (floating pill, compact on scroll, pill-first animation, hide labels), buttons, menus, feed controls, sheets, dialogs, modals, popovers, toasts, notices, in-app pushes, feed/recommend/compact cards, stories, studio, shop cards, live prompts, and surveys.\n- **Hide Tab Bar Tabs** — Hide Home, Friends/Discover, Inbox, or Profile tabs.\n- **Custom Fonts & Font Library (Interface)** — Import `.ttf`/`.otf`/`.ttc` fonts.\n- **Accent Color** — Override TikTok's brand red and color unseen story rings.\n- **Custom Comment Voice Notes** — Force voice notes in all regions and post audio/video files as custom voice comments.\n- **Inbox Mark All as Read**\n- **Feed Filters & Removed Posts** — Filter by date, duration, blocklists, popularity, country, photo...",
+          "downloadURL": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/2.1.1/RXTikTok-v2.1.1_48.0.0.ipa",
+          "size": 530370636,
+          "buildVersion": "480032",
+          "marketingVersion": "48.0.0 (2.1.1)",
+          "minOSVersion": "15.0",
+          "sha256": "1713a9bcbc13d5d6674dcb0b5aa9e165f1bd0f6fa0fcd6e09b72cbade3c8f302"
+        },
+        {
+          "version": "47.4.0",
+          "date": "2026-10-27T16:32:12Z",
+          "localizedDescription": "[2.0.4]\nRXTikTok v2.0.4\n\nADDED:\n[NEW] Bypass Russia Ban 🇷🇺 2.0\n(without VPN, Select “Belarus” region)\n- Customizable Download Menu\n(Hide/Reorder Options)\n- Custom Photo Default Download Action\n- Custom Video Default Download Action\n- Quick Download Actions (Hold for Menu)\n- Custom Share Panel (Native-Style Options)\n(downloads, links, post information, playback)\n- Opt-In RXTikTok .IPA Update Checker\n(toggle in “Other Settings” to be notified)\n- Auto-Fetch New Localization\n(select a Language to pull latest translations)\n- Manually Mark Stories as Seen\n- Mark Stories as Viewed Locally\n- Expanded Profile Information\n(Region/Counts/Dates)\n- Profile Background Support\n- Call Confirmation\n- Hide Call Button in Chats\n- Hide Favorites Star in Chats\n- Chat Streak Information\n- Exact \"Last Seen\" Time\n- Keep Deleted Messages\n- Deleted Message Indicators\n- Hold to Download Comment Photos\n- Hold to Download Comment Sticker\n- Download Live Photos from Comments\n- Enhanced AD-Block Filtering\n(Following/DMs/Profiles)\n- Block Location Ads\n- Block Movie Ads\n- Block Specific TikTok Sounds\n- Download Haptic Feedback\n\nFIXED:\n- Story Photo/Video Downloads\n(Correct Media Detection, HD Private Videos)\n- Download Button Disappearing\n- Downloaded Sticker Playback Speed\n- Clear Display Button Showing Incorrect State\n- Custom Voice Note Uploading\n- Mark Seen on Reply\n- Group Chat Eye Button\n(Crashes/Interaction)\n- Always Open Safari\n- 60s Auto Clear History\n- Accurate Upload Region Flags\n\nCHANGED:\n- Automatic Custom Voice Notes\n(Duration/Conversion/Uploading/Playback)\n- Upload Region Flag\n(Tappable Country N...",
+          "downloadURL": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/2.0.4/RXTikTok-v2.0.4_47.4.0.ipa",
+          "size": 494376499,
+          "buildVersion": "474032",
+          "marketingVersion": "47.4.0 (2.0.4)",
+          "minOSVersion": "15.0",
+          "sha256": "0be91ee97b72155fa0d465d7c4fb57dc46e1b32ca37106d4e0ae624de535a7a9"
+        },
+        {
+          "version": "43.9.0",
+          "date": "2026-03-08T00:04:11Z",
+          "localizedDescription": "[1.6.6]\nRXTikTok v1.6.6\n\nADDED:\n[NEW] Bypass Russia Ban 🇷🇺 (without VPN)\n- Block More Types of ADs/Content\n  · MovieTok\n  · AI Generated Content\n  · Appstore App Downloads\n- Save Your Drafts/Posts Without Watermarks\n- Download Live Photos as Videos\n- Download Stickers\n- Remove Sticker Recommendations\n- Confirmation for Quick Sharing\n- Confirmation for Quick Reposting\n- Hide RX Elements in Screenshots\n- Upload Custom Voice Messages\n- Remove Report Flag in DMs\n\nFIXED:\n- “Hide ADs”\n- Story Videos Crashing\n- Photo Quality Downloads\n- Photo Comments Not Saving\n- Importing Configurations\n- Some Feature Descriptions Cut Early\n- Fake Verification Badge\n- “Hide Play/Pause Button” Black Stories\n- Some Broken Strings\n\nCHANGED:\n- Profile Picture Saving Layout\n- Refactored Filtering Settings\n· New submenu in “Feed Settings”\n\nREMOVED:\n- Enable HD Uploads\n- Comment Location Flags\n(these 2 features were either partially or entirely broken)",
+          "downloadURL": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/1.6.6/RXTikTok-v1.6.6_43.9.0.2.ipa",
+          "size": 361528379,
+          "buildVersion": "439042",
+          "marketingVersion": "43.9.0 (1.6.6)",
+          "minOSVersion": "14.0",
+          "sha256": "8db5258b016869bc515915f731780eece9b66ecb12530d204834e2e381f08369"
+        },
+        {
+          "version": "42.7.0",
+          "date": "2025-12-22T07:29:25Z",
+          "localizedDescription": "[1.5.4]\nRXTikTok 1.5.4 RELEASE:\n\nADDED:\n- Anonymous Activity Status (read the alert prior to reporting an issue!)\n- Bypass Follow Count Search Bar Limit of 5k\n- English Strings Completely Rewritten\n- Remove Shop Videos\n- Play in Native Player\n- Download DM Media\n- Disable Double-Tap on Feed\n- Disable Double-Tap on Stories\n- Toggle to Show “Auto-Scroll” in Unsupported Regions\n- Account Region Info in “Video Info”\n- Remove “Find Similar” Button when Pausing a Video\n- Remove “Tako AI” Button above Users’ Profile Pictures\n- Story Like Confirmation\nFIXED:\n- “Always Open in Safari” Re-Added\n- Importing Settings\n- Follow Confirmation in Profiles\n- Tab Bar Labels Toggle\n- Confirmations for Actions\n- Channel Link in Credits\nCHANGED:\n- Full Country Names shown on “Video Info”\n- More JB Detection Changes\nREMOVED:\n- Comment Redesign \n- Comment Mass Reply Unfold",
+          "downloadURL": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/1.5.4/RXTiktok-v1.5.4_42.7.0.ipa",
+          "size": 338937848,
+          "buildVersion": "427026",
+          "marketingVersion": "42.7.0 (1.5.4)",
+          "minOSVersion": "13.0",
+          "sha256": "f8ff0a7bb3a138d14374f5f224fff579e3c261148c730755f6193be43a63b229"
+        },
+        {
+          "version": "41.1.0",
+          "date": "2025-08-17T22:04:22Z",
+          "localizedDescription": "[1.4.5]\nCHANGELOG ↓\nADDED:\n- HD Private Video Downloading (must be following user, obviously)\n- Anonymous Profile Viewing\n- Save Your RX Config to the Keychain\n- Disable Story Photo Auto-Advance\n- Story Video Looping\n- Remove TikTok Referral ADs\n- Mark As Read Upon Reply\n- Disable Screenshot & Screen Recording Detection in DMs\n- Instant RX Language Change (full restart still required for complete translation)\n- Code Optimization\n\nFIXED:\n- Liking Posts, DM Requests, Reposting\n- Photo Downloading\n- “Saved” Banner Dismissing\n- Offline Video Downloading\n- Profile Picture Downloading\n- USA Region (just added back to selection list, unsure if it works)\n- Offline Videos Slider (now counts properly)\n\nCHANGED:\n- Settings Style Re-Format\n\nREMOVED:\n- Creator Profile Pull (broken)\n- Extended Bio Character Limit (now server-sided)",
+          "downloadURL": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/1.4.5/TikTok-v41.1.0-RX-v1.4.5.ipa",
+          "size": 316025922,
+          "buildVersion": "411030",
+          "marketingVersion": "41.1.0 (1.4.5)",
+          "minOSVersion": "14.0",
+          "sha256": "b011a5fd2b43fdb6e6057bb0b2d19f22a2754a1098bf34ae66f594a9f9943c30"
+        }
+      ],
+      "tintColor": "FE2C55",
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5048.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5049.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5050.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5051.PNG"
+      ],
+      "screenshots": [
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5048.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5049.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5050.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5051.PNG"
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSAppleMusicUsageDescription": "To select sound from your library, allow us to access your Apple Music.",
+          "NSBluetoothAlwaysUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+          "NSBluetoothPeripheralUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+          "NSCalendarsUsageDescription": "Add events to your device calendar to get reminders when events start.",
+          "NSCameraUsageDescription": "You'll be able to record video.",
+          "NSContactsUsageDescription": "Sync your contacts to easily find people you know on TikTok. Your contacts will only be used to help you connect with friends.",
+          "NSFaceIDUsageDescription": "We'll use this to unlock features that require added security.",
+          "NSLocalNetworkUsageDescription": "The TikTok app will be able to discover and connect with devices that have the TikTok app installed for camera and screen sharing.",
+          "NSLocationWhenInUseUsageDescription": "If location services are enabled, TikTok will collect, store and use your device's approximate location to improve your experience.",
+          "NSMicrophoneUsageDescription": "To record audio, allow us to access your Microphone.",
+          "NSPhotoLibraryAddUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+          "NSPhotoLibraryUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+          "NSUserTrackingUsageDescription": "This allows TikTok to provide you with a better ads experience."
+        }
+      },
+      "version": "48.0.0",
+      "versionDate": "2026-12-02T09:39:42Z",
+      "versionDescription": "[2.1.1]\n# RXTikTok v2.1.1 RELEASE\n\n## ADDED\n\n- **Auto Story Downloads** — Auto-save watched or loaded stories locally.\n- **Story Browsing & Export** — Browse by creator in grid/list view, filter/delete, and save photo stories & videos with sound.\n- **Story Player & Save Queue** — Pinch/double-tap zoom, top-bar actions, inbox shortcut, and automatic/manual retry queue.\n- **Custom Rules** — Hide feed videos matching all/any conditions (likes, views, age, country, caption, sound, etc.), excluding DMs, stories, and your own profile.\n- **Feed Layout** — Immediately hide Likes, Comments, Share, Favorites, Avatar, Music, Username, Caption, Audio Title, Tako, and top bar items.\n- **Remove Feed Tabs** — Hide top feed tabs from the bar and swipe order (For you, Following, Explore, Shop, etc...).\n- **Liquid Glass (iOS 26)** — Glass styling for the Tab Bar (floating pill, compact on scroll, pill-first animation, hide labels), buttons, menus, feed controls, sheets, dialogs, modals, popovers, toasts, notices, in-app pushes, feed/recommend/compact cards, stories, studio, shop cards, live prompts, and surveys.\n- **Hide Tab Bar Tabs** — Hide Home, Friends/Discover, Inbox, or Profile tabs.\n- **Custom Fonts & Font Library (Interface)** — Import `.ttf`/`.otf`/`.ttc` fonts.\n- **Accent Color** — Override TikTok's brand red and color unseen story rings.\n- **Custom Comment Voice Notes** — Force voice notes in all regions and post audio/video files as custom voice comments.\n- **Inbox Mark All as Read**\n- **Feed Filters & Removed Posts** — Filter by date, duration, blocklists, popularity, country, photo...",
+      "downloadURL": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/2.1.1/RXTikTok-v2.1.1_48.0.0.ipa",
+      "size": 530370636
     }
   ],
   "news": [],

@@ -67,6 +67,29 @@
       "inspectIpa": true,
       "versionSource": "auto",
       "maxVersions": 5
+    },
+    {
+      "enabled": true,
+      "repo": "RXTikTok/rxtiktok.github.io",
+      "name": "RXTikTok",
+      "bundleIdentifier": "com.zhiliaoapp.musically",
+      "developerName": "raulsaeed",
+      "subtitle": "开源增强版 TikTok（去广告 / 无水印下载 / 切区 / 隐藏元素）",
+      "localizedDescription": "功能丰富的 iOS TikTok 增强客户端（RXTikTok），支持无水印视频与动态下载、去广告、自由切换地区、自定义 Feed 过滤规则、后台画中画与倍速、自定义界面与 Liquid Glass 风格。",
+      "iconURL": "",
+      "tintColor": "FE2C55",
+      "category": "social",
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5048.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5049.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5050.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5051.PNG"
+      ],
+      "assetRegex": "\\.ipa$",
+      "includePrereleases": false,
+      "inspectIpa": true,
+      "versionSource": "auto",
+      "maxVersions": 5
     }
   ],
   "upstreamSources": [],

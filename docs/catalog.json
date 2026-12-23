@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-23T18:45:41Z",
-  "appCount": 3,
+  "generatedAt": "2026-12-23T19:20:47Z",
+  "appCount": 4,
   "origins": {
     "azki.moye.MeloX": {
       "origin": "github",
@@ -19,6 +19,12 @@
       "repo": "itzzace/ytkace",
       "assetRegex": "YTKACE_.*_YouTube_(?!iOS16).*\\.ipa$",
       "repoUrl": "https://github.com/itzzace/ytkace"
+    },
+    "com.zhiliaoapp.musically": {
+      "origin": "github",
+      "repo": "RXTikTok/rxtiktok.github.io",
+      "assetRegex": "\\.ipa$",
+      "repoUrl": "https://github.com/RXTikTok/rxtiktok.github.io"
     }
   },
   "warnings": []

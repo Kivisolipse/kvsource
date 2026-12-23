@@ -34,7 +34,8 @@
   "_icons": {
     "azki.moye.MeloX": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-no-watch-unsigned.ipa",
     "com.amgiapp.AmgiApp": "https://github.com/antigluten/amgi/releases/download/v0.3.0/AmgiApp-unsigned.ipa",
-    "com.google.ios.youtube": "https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_21.51.1.ipa"
+    "com.google.ios.youtube": "https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_21.51.1.ipa",
+    "com.zhiliaoapp.musically": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/2.1.1/RXTikTok-v2.1.1_48.0.0.ipa"
   },
   "https://github.com/antigluten/amgi/releases/download/v0.3.0/AmgiApp-unsigned.ipa": {
     "bundle_identifier": "com.amgiapp.AmgiApp",
@@ -224,6 +225,146 @@
       "NSMicrophoneUsageDescription": "This lets you include audio with your videos and search using your voice.",
       "NSPhotoLibraryUsageDescription": "This lets you upload media you've already created.",
       "NSUserTrackingUsageDescription": "To personalize ads and provide ad measurement, YouTube will link activity from this app with activity from non-Google apps and websites."
+    }
+  },
+  "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/2.1.1/RXTikTok-v2.1.1_48.0.0.ipa": {
+    "bundle_identifier": "com.zhiliaoapp.musically",
+    "name": "TikTok",
+    "version": "48.0.0",
+    "build_version": "480032",
+    "min_os_version": "15.0",
+    "size": 530370636,
+    "icon_names": [
+      "TikTok_AppIcon26",
+      "TikTok_AppIcon2660x60",
+      "TikTok_AppIcon2676x76"
+    ],
+    "privacy": {
+      "NSAppleMusicUsageDescription": "To select sound from your library, allow us to access your Apple Music.",
+      "NSBluetoothAlwaysUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+      "NSBluetoothPeripheralUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+      "NSCalendarsUsageDescription": "Add events to your device calendar to get reminders when events start.",
+      "NSCameraUsageDescription": "You'll be able to record video.",
+      "NSContactsUsageDescription": "Sync your contacts to easily find people you know on TikTok. Your contacts will only be used to help you connect with friends.",
+      "NSFaceIDUsageDescription": "We'll use this to unlock features that require added security.",
+      "NSLocalNetworkUsageDescription": "The TikTok app will be able to discover and connect with devices that have the TikTok app installed for camera and screen sharing.",
+      "NSLocationWhenInUseUsageDescription": "If location services are enabled, TikTok will collect, store and use your device's approximate location to improve your experience.",
+      "NSMicrophoneUsageDescription": "To record audio, allow us to access your Microphone.",
+      "NSPhotoLibraryAddUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+      "NSPhotoLibraryUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+      "NSUserTrackingUsageDescription": "This allows TikTok to provide you with a better ads experience."
+    }
+  },
+  "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/2.0.4/RXTikTok-v2.0.4_47.4.0.ipa": {
+    "bundle_identifier": "com.zhiliaoapp.musically",
+    "name": "TikTok",
+    "version": "47.4.0",
+    "build_version": "474032",
+    "min_os_version": "15.0",
+    "size": 494376499,
+    "icon_names": [
+      "TikTok_AppIcon26",
+      "TikTok_AppIcon2660x60",
+      "TikTok_AppIcon2676x76"
+    ],
+    "privacy": {
+      "NSAppleMusicUsageDescription": "To select sound from your library, allow us to access your Apple Music.",
+      "NSBluetoothAlwaysUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+      "NSBluetoothPeripheralUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+      "NSCalendarsUsageDescription": "Add events to your device calendar to get reminders when events start.",
+      "NSCameraUsageDescription": "You'll be able to record video.",
+      "NSContactsUsageDescription": "Sync your contacts to easily find people you know on TikTok. Your contacts will only be used to help you connect with friends.",
+      "NSFaceIDUsageDescription": "We'll use this to unlock features that require added security.",
+      "NSLocalNetworkUsageDescription": "The TikTok app will be able to discover and connect with devices that have the TikTok app installed for camera and screen sharing.",
+      "NSLocationWhenInUseUsageDescription": "If location services are enabled, TikTok will collect, store and use your device's approximate location to improve your experience.",
+      "NSMicrophoneUsageDescription": "To record audio, allow us to access your Microphone.",
+      "NSPhotoLibraryAddUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+      "NSPhotoLibraryUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+      "NSUserTrackingUsageDescription": "This allows TikTok to provide you with a better ads experience."
+    }
+  },
+  "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/1.6.6/RXTikTok-v1.6.6_43.9.0.2.ipa": {
+    "bundle_identifier": "com.zhiliaoapp.musically",
+    "name": "TikTok",
+    "version": "43.9.0",
+    "build_version": "439042",
+    "min_os_version": "14.0",
+    "size": 361528379,
+    "icon_names": [
+      "AppIcon_TikTok",
+      "AppIcon_TikTok60x60",
+      "AppIcon_TikTok76x76"
+    ],
+    "privacy": {
+      "NSAppleMusicUsageDescription": "To select sound from your library, allow us to access your Apple Music.",
+      "NSBluetoothAlwaysUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+      "NSBluetoothPeripheralUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+      "NSCalendarsUsageDescription": "Add events to your device calendar to get reminders when events start.",
+      "NSCameraUsageDescription": "You'll be able to record video.",
+      "NSContactsUsageDescription": "Sync your contacts to easily find people you know on TikTok. Your contacts will only be used to help you connect with friends.",
+      "NSFaceIDUsageDescription": "We'll use this to unlock features that require added security.",
+      "NSLocalNetworkUsageDescription": "The TikTok app will be able to discover and connect with devices that have the TikTok app installed for camera and screen sharing.",
+      "NSLocationWhenInUseUsageDescription": "If location services are enabled, TikTok will collect, store and use your device's approximate location to improve your experience.",
+      "NSMicrophoneUsageDescription": "To record audio, allow us to access your Microphone.",
+      "NSPhotoLibraryAddUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+      "NSPhotoLibraryUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+      "NSUserTrackingUsageDescription": "This allows TikTok to provide you with a better ads experience."
+    }
+  },
+  "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/1.5.4/RXTiktok-v1.5.4_42.7.0.ipa": {
+    "bundle_identifier": "com.zhiliaoapp.musically",
+    "name": "TikTok",
+    "version": "42.7.0",
+    "build_version": "427026",
+    "min_os_version": "13.0",
+    "size": 338937848,
+    "icon_names": [
+      "AppIcon_TikTok",
+      "AppIcon_TikTok60x60",
+      "AppIcon_TikTok76x76"
+    ],
+    "privacy": {
+      "NSAppleMusicUsageDescription": "To select sound from your library, allow us to access your Apple Music.",
+      "NSBluetoothAlwaysUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+      "NSBluetoothPeripheralUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+      "NSCalendarsUsageDescription": "Add events to your device calendar to get reminders when events start.",
+      "NSCameraUsageDescription": "You'll be able to record video.",
+      "NSContactsUsageDescription": "Sync your contacts to easily find people you know on TikTok. Your contacts will only be used to help you connect with friends.",
+      "NSFaceIDUsageDescription": "We'll use this to unlock features that require added security.",
+      "NSLocalNetworkUsageDescription": "The TikTok app will be able to discover and connect with devices that have the TikTok app installed for camera and screen sharing.",
+      "NSLocationWhenInUseUsageDescription": "If location services are enabled, TikTok will collect, store and use your device's approximate location to improve your experience.",
+      "NSMicrophoneUsageDescription": "To record audio, allow us to access your Microphone.",
+      "NSPhotoLibraryAddUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+      "NSPhotoLibraryUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+      "NSUserTrackingUsageDescription": "This allows TikTok to provide you with a better ads experience."
+    }
+  },
+  "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/1.4.5/TikTok-v41.1.0-RX-v1.4.5.ipa": {
+    "bundle_identifier": "com.zhiliaoapp.musically",
+    "name": "TikTok",
+    "version": "41.1.0",
+    "build_version": "411030",
+    "min_os_version": "14.0",
+    "size": 316025922,
+    "icon_names": [
+      "DisplayIcon",
+      "DisplayIcon@2x",
+      "DisplayIcon@3x"
+    ],
+    "privacy": {
+      "NSAppleMusicUsageDescription": "To select sound from your library, allow us to access your Apple Music.",
+      "NSBluetoothAlwaysUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+      "NSBluetoothPeripheralUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+      "NSCalendarsUsageDescription": "Add events to your device calendar to get reminders when events start.",
+      "NSCameraUsageDescription": "You'll be able to record video.",
+      "NSContactsUsageDescription": "Sync your contacts to easily find people you know on TikTok. Your contacts will only be used to help you connect with friends.",
+      "NSFaceIDUsageDescription": "We'll use this to unlock features that require added security.",
+      "NSLocalNetworkUsageDescription": "The TikTok app will be able to discover and connect with devices that have the TikTok app installed for camera and screen sharing.",
+      "NSLocationWhenInUseUsageDescription": "If location services are enabled, TikTok will collect, store and use your device's approximate location to improve your experience.",
+      "NSMicrophoneUsageDescription": "To record audio, allow us to access your Microphone.",
+      "NSPhotoLibraryAddUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+      "NSPhotoLibraryUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+      "NSUserTrackingUsageDescription": "This allows TikTok to provide you with a better ads experience."
     }
   }
 }
