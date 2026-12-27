@@ -90,6 +90,29 @@
       "inspectIpa": true,
       "versionSource": "auto",
       "maxVersions": 5
+    },
+    {
+      "enabled": true,
+      "repo": "NeoFreeBird/app",
+      "name": "NeoFreeBird",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "developerName": "NeoFreeBird",
+      "subtitle": "经典蓝鸟回归版 Twitter/X（去广告 / 视频下载 / BHTwitter 增强）",
+      "localizedDescription": "开源增强版 Twitter/X 客户端（NeoFreeBird v7 经典蓝鸟版），还原蓝鸟图标与经典 UI，内置去广告、视频/音频下载、屏蔽追踪链接、隐藏多余标签与 Liquid Glass 适配等功能。如需保留 X 图标，可在网页 GUI 中将正则中的 Twitter 改为 X。",
+      "iconURL": "",
+      "tintColor": "1DA1F2",
+      "category": "social",
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline1.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline2.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline3.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline4.png"
+      ],
+      "assetRegex": "NeoFreeBird-sideloaded-Twitter_7\\..*\\.ipa$",
+      "includePrereleases": false,
+      "inspectIpa": true,
+      "versionSource": "auto",
+      "maxVersions": 5
     }
   ],
   "upstreamSources": [],

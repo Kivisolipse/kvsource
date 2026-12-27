@@ -35,7 +35,8 @@
     "azki.moye.MeloX": "https://github.com/youshen2/MeloX/releases/download/v1.6.1/MeloX-iOS-no-watch-unsigned.ipa",
     "com.amgiapp.AmgiApp": "https://github.com/antigluten/amgi/releases/download/v0.3.0/AmgiApp-unsigned.ipa",
     "com.google.ios.youtube": "https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_21.51.1.ipa",
-    "com.zhiliaoapp.musically": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/2.1.1/RXTikTok-v2.1.1_48.0.0.ipa"
+    "com.zhiliaoapp.musically": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/2.1.1/RXTikTok-v2.1.1_48.0.0.ipa",
+    "com.atebits.Tweetie2": "https://github.com/NeoFreeBird/app/releases/download/v7.5.0/NeoFreeBird-sideloaded-Twitter_7.5.0_12.53.ipa"
   },
   "https://github.com/antigluten/amgi/releases/download/v0.3.0/AmgiApp-unsigned.ipa": {
     "bundle_identifier": "com.amgiapp.AmgiApp",
@@ -365,6 +366,148 @@
       "NSPhotoLibraryAddUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
       "NSPhotoLibraryUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
       "NSUserTrackingUsageDescription": "This allows TikTok to provide you with a better ads experience."
+    }
+  },
+  "https://github.com/NeoFreeBird/app/releases/download/v7.5.0/NeoFreeBird-sideloaded-Twitter_7.5.0_12.53.ipa": {
+    "bundle_identifier": "com.atebits.Tweetie2",
+    "name": "Twitter",
+    "version": "12.53",
+    "build_version": "29",
+    "min_os_version": "15.4",
+    "size": 307207635,
+    "icon_names": [
+      "ProductionAppIcon",
+      "ProductionAppIcon60x60",
+      "ProductionAppIcon76x76"
+    ],
+    "privacy": {
+      "NSAlarmKitUsageDescription": "Grok Bot can set alarms and timers when you ask it to.",
+      "NSCalendarsFullAccessUsageDescription": "Grok Bot can read your calendar when you ask about your schedule, and add, change, or delete events when you ask it to.",
+      "NSCalendarsUsageDescription": "Add events to your calendar from X.",
+      "NSCameraUsageDescription": "Capture and post photos and videos from X.",
+      "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
+      "NSFaceIDUsageDescription": "Use FaceID to authenticate on X.",
+      "NSLocationUsageDescription": "Enjoy the X experience tailored to your location.",
+      "NSLocationWhenInUseUsageDescription": "Enjoy the X experience tailored to your location.",
+      "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
+      "NSPhotoLibraryAddUsageDescription": "This lets you download photos and videos to your Photos.",
+      "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll.",
+      "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
+      "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
+      "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
+    }
+  },
+  "https://github.com/NeoFreeBird/app/releases/download/v7.4.2/NeoFreeBird-sideloaded-Twitter_7.4.2_12.51.ipa": {
+    "bundle_identifier": "com.atebits.Tweetie2",
+    "name": "Twitter",
+    "version": "12.51",
+    "build_version": "29",
+    "min_os_version": "15.4",
+    "size": 295337284,
+    "icon_names": [
+      "ProductionAppIcon",
+      "ProductionAppIcon60x60",
+      "ProductionAppIcon76x76"
+    ],
+    "privacy": {
+      "NSAlarmKitUsageDescription": "Grok Bot can set alarms and timers when you ask it to.",
+      "NSCalendarsFullAccessUsageDescription": "Grok Bot can read your calendar when you ask about your schedule, and add, change, or delete events when you ask it to.",
+      "NSCalendarsUsageDescription": "Add events to your calendar from X.",
+      "NSCameraUsageDescription": "Capture and post photos and videos from X.",
+      "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
+      "NSFaceIDUsageDescription": "Use FaceID to authenticate on X.",
+      "NSLocationUsageDescription": "Enjoy the X experience tailored to your location.",
+      "NSLocationWhenInUseUsageDescription": "Enjoy the X experience tailored to your location.",
+      "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
+      "NSPhotoLibraryAddUsageDescription": "This lets you download photos and videos to your Photos.",
+      "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll.",
+      "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
+      "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
+      "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
+    }
+  },
+  "https://github.com/NeoFreeBird/app/releases/download/v7.4.1/NeoFreeBird-sideloaded-Twitter_7.4.1_12.51.ipa": {
+    "bundle_identifier": "com.atebits.Tweetie2",
+    "name": "Twitter",
+    "version": "12.51",
+    "build_version": "29",
+    "min_os_version": "15.4",
+    "size": 295331780,
+    "icon_names": [
+      "ProductionAppIcon",
+      "ProductionAppIcon60x60",
+      "ProductionAppIcon76x76"
+    ],
+    "privacy": {
+      "NSAlarmKitUsageDescription": "Grok Bot can set alarms and timers when you ask it to.",
+      "NSCalendarsFullAccessUsageDescription": "Grok Bot can read your calendar when you ask about your schedule, and add, change, or delete events when you ask it to.",
+      "NSCalendarsUsageDescription": "Add events to your calendar from X.",
+      "NSCameraUsageDescription": "Capture and post photos and videos from X.",
+      "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
+      "NSFaceIDUsageDescription": "Use FaceID to authenticate on X.",
+      "NSLocationUsageDescription": "Enjoy the X experience tailored to your location.",
+      "NSLocationWhenInUseUsageDescription": "Enjoy the X experience tailored to your location.",
+      "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
+      "NSPhotoLibraryAddUsageDescription": "This lets you download photos and videos to your Photos.",
+      "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll.",
+      "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
+      "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
+      "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
+    }
+  },
+  "https://github.com/NeoFreeBird/app/releases/download/v7.4.0/NeoFreeBird-sideloaded-Twitter_7.4.0_12.46.1.ipa": {
+    "bundle_identifier": "com.atebits.Tweetie2",
+    "name": "Twitter",
+    "version": "12.46.1",
+    "build_version": "1",
+    "min_os_version": "15.0",
+    "size": 322963218,
+    "icon_names": [
+      "ProductionAppIcon",
+      "ProductionAppIcon60x60",
+      "ProductionAppIcon76x76"
+    ],
+    "privacy": {
+      "NSAlarmKitUsageDescription": "Grok Bot can set alarms and timers when you ask it to.",
+      "NSCalendarsFullAccessUsageDescription": "Grok Bot can read your calendar when you ask about your schedule, and add, change, or delete events when you ask it to.",
+      "NSCalendarsUsageDescription": "Add events to your calendar from X.",
+      "NSCameraUsageDescription": "Capture and post photos and videos from X.",
+      "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
+      "NSFaceIDUsageDescription": "Use FaceID to authenticate on X.",
+      "NSLocationUsageDescription": "Enjoy the X experience tailored to your location.",
+      "NSLocationWhenInUseUsageDescription": "Enjoy the X experience tailored to your location.",
+      "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
+      "NSPhotoLibraryAddUsageDescription": "This lets you download photos and videos to your Photos.",
+      "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll.",
+      "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
+      "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
+      "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
+    }
+  },
+  "https://github.com/NeoFreeBird/app/releases/download/v7.3.1/NeoFreeBird-sideloaded-Twitter_7.3.1_12.39.ipa": {
+    "bundle_identifier": "com.atebits.Tweetie2",
+    "name": "Twitter",
+    "version": "12.39",
+    "build_version": "20",
+    "min_os_version": "15.0",
+    "size": 273601732,
+    "icon_names": [
+      "ProductionAppIcon",
+      "ProductionAppIcon60x60",
+      "ProductionAppIcon76x76"
+    ],
+    "privacy": {
+      "NSCalendarsUsageDescription": "Add events to your calendar from X.",
+      "NSCameraUsageDescription": "Capture and post photos and videos from X.",
+      "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
+      "NSFaceIDUsageDescription": "Use FaceID to authenticate on X.",
+      "NSLocationUsageDescription": "Enjoy the X experience tailored to your location.",
+      "NSLocationWhenInUseUsageDescription": "Enjoy the X experience tailored to your location.",
+      "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
+      "NSPhotoLibraryAddUsageDescription": "This lets you download photos and videos to your Photos.",
+      "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll.",
+      "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
+      "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
     }
   }
 }
